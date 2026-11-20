@@ -60,7 +60,8 @@ class Application(Adw.Application):
         self._settings = Gio.Settings.new('org.gnome.Music')
         self._player = Player(self)
 
-        InhibitSuspend(self)
+        self._inhibit_suspend = InhibitSuspend(self)
+        self._pause_on_suspend: PauseOnSuspend | None = None
 
     @GObject.Property(
         type=CoreGrilo, default=None, flags=GObject.ParamFlags.READABLE)
@@ -319,6 +320,6 @@ class Application(Adw.Application):
                 self._window.get_style_context().add_class('devel')
             MPRIS(self)
 
-        PauseOnSuspend(self._player)
+        self._pause_on_suspend = PauseOnSuspend(self._player)
 
         self._window.present()

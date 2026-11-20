@@ -154,6 +154,26 @@
             "cleanup": [ "/include" ]
         },
         {
+            "name": "pygobject",
+            "buildsystem": "meson",
+            "config-opts" : [
+                "-Dtests=false"
+            ],
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://gitlab.gnome.org/GNOME/pygobject.git",
+                    "branch": "wip/tautropfli/connect-object-sugar"
+                },
+                {
+                    "type": "git",
+                    "url": "https://github.com/python/pythoncapi-compat",
+                    "branch": "main",
+                    "dest": "subprojects/pythoncapi-compat"
+                }
+            ]
+        },
+        {
             "name": "gnome-music",
             "config-opts" : [
                 "-Dprofile=development"
