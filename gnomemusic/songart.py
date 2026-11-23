@@ -24,8 +24,6 @@
 
 import typing
 
-import gi
-gi.require_version("MediaArt", "2.0")
 from gi.repository import GLib, GObject, Gio, MediaArt
 
 from gnomemusic.embeddedart import EmbeddedArt

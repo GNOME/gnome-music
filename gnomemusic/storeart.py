@@ -26,8 +26,6 @@ from typing import Optional, Union
 import asyncio
 import typing
 
-import gi
-gi.require_versions({"MediaArt": "2.0", "Soup": "3.0"})
 from gi.repository import Gio, Gly, GLib, GObject, MediaArt, Soup
 
 from gnomemusic.musiclogger import MusicLogger

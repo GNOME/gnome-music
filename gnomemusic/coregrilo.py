@@ -26,8 +26,6 @@ from typing import Optional
 import typing
 import weakref
 
-import gi
-gi.require_version("Grl", "0.3")
 from gi.repository import GLib, GObject, Gio, Grl, Gtk
 
 from gnomemusic.grilowrappers.localsearchwrapper import LocalSearchWrapper

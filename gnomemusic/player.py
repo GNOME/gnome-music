@@ -24,8 +24,6 @@
 
 import typing
 
-import gi
-gi.require_version('GstPbutils', '1.0')
 from gi.repository import GLib, GObject
 
 from gnomemusic.coresong import CoreSong

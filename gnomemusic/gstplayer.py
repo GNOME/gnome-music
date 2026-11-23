@@ -7,9 +7,6 @@ from enum import IntEnum
 import typing
 
 from gettext import gettext as _, ngettext
-import gi
-gi.require_version('Gst', '1.0')
-gi.require_version('GstPbutils', '1.0')
 from gi.repository import GLib, Gtk, Gio, GObject, Gst, GstPbutils
 
 if typing.TYPE_CHECKING:

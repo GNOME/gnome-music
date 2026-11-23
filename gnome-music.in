@@ -39,12 +39,23 @@ if _LOCAL:
     os.environ["XDG_DATA_DIRS"] = '@schemasdir@:' + os.environ.get("XDG_DATA_DIRS", "")
 
 import gi
-
-gi.require_version("Adw", "1")
-gi.require_version('Gtk', '4.0')
-gi.require_version('Gst', '1.0')
-gi.require_version('Gly', '2')
-gi.require_version('GlyGtk4', '2')
+gi.require_versions({
+    "Adw": "1",
+    "Gdk": "4.0",
+    "Gly": "2",
+    "GlyGtk4": "2",
+    "Grl": "0.3",
+    "Gsk": "4.0",
+    "Gst": "1.0",
+    "GstAudio": "1.0",
+    "GstPbutils": "1.0",
+    "GstTag": "1.0",
+    "Gtk": "4.0",
+    "MediaArt": "2.0",
+    "Soup": "3.0",
+    "Tracker": "3.0",
+    "Tsparql": "3.0",
+})
 from gi.repository import Adw, Gio, Gtk, Gst
 
 Gst.init(None)

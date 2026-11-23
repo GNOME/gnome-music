@@ -31,8 +31,6 @@ import unicodedata
 import typing
 
 from gettext import gettext as _
-import gi
-gi.require_version("Tsparql", "3.0")
 from gi.repository import Gio, GLib, Gtk, Tsparql
 
 from gnomemusic.musiclogger import MusicLogger

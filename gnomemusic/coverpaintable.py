@@ -5,8 +5,6 @@
 from typing import Optional, Union
 import typing
 
-import gi
-gi.require_versions({"Gdk": "4.0", "Gtk": "4.0", "Gsk": "4.0"})
 from gi.repository import Adw, Gsk, Gtk, GObject, Graphene, Gdk
 
 from gnomemusic.texturecache import TextureCache
