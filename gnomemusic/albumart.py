@@ -22,6 +22,8 @@
 # code, but you are not obligated to do so.  If you do not wish to do so,
 # delete this exception statement from your version.
 
+import typing
+
 import gi
 gi.require_version("MediaArt", "2.0")
 from gi.repository import GLib, GObject, Gio, MediaArt
@@ -30,6 +32,11 @@ from gnomemusic.asynciolimiter import StrictLimiter
 from gnomemusic.embeddedart import EmbeddedArt
 from gnomemusic.utils import create_idle_task
 
+if typing.TYPE_CHECKING:
+    from gnomemusic.application import Application
+    from gnomemusic.corealbum import CoreAlbum
+    from gnomemusic.coregrilo import CoreGrilo
+
 
 class AlbumArt(GObject.GObject):
     """AlbumArt retrieval object
@@ -37,7 +44,8 @@ class AlbumArt(GObject.GObject):
 
     _limiter = StrictLimiter(5 / 1)
 
-    def __init__(self, application, corealbum):
+    def __init__(
+            self, application: Application, corealbum: CoreAlbum) -> None:
         """Initialize AlbumArt
 
         :param Application application: The application object
@@ -46,13 +54,14 @@ class AlbumArt(GObject.GObject):
         super().__init__()
 
         self._corealbum = corealbum
-        self._coregrilo = application.props.coregrilo
-        self._album = self._corealbum.props.title
-        self._artist = self._corealbum.props.artist
+        self._coregrilo: CoreGrilo = application.props.coregrilo
+        self._album: str = self._corealbum.props.title
+        self._artist: str = self._corealbum.props.artist
 
         create_idle_task(self._in_cache())
 
-    def _on_embedded_art_found(self, embeddedart, found):
+    def _on_embedded_art_found(
+            self, embeddedart: EmbeddedArt, found: bool) -> None:
         if found:
             create_idle_task(self._in_cache())
         else:
