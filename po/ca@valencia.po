@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: gnome-music master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-music/issues\n"
 "POT-Creation-Date: 2026-11-22 11:54+0000\n"
-"PO-Revision-Date: 2026-11-30 14:49+0000\n"
+"PO-Revision-Date: 2026-11-30 16:56+0000\n"
 "Last-Translator: Xavi Ivars <xavi.ivars@gmail.com>\n"
 "Language-Team: Catalan <tradgnome@softcatala.org>\n"
 "Language: ca@valencia\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Minairó 1.16.0\n"
+"X-Generator: Minairó 1.17.0\n"
 
 #: data/org.gnome.Music.desktop.in.in:2
 #: data/org.gnome.Music.metainfo.xml.in.in:9 data/ui/StatusNavigationPage.blp:5
@@ -35,7 +35,7 @@ msgstr "Reproductor de música"
 #: data/org.gnome.Music.desktop.in.in:4
 #: data/org.gnome.Music.metainfo.xml.in.in:10
 msgid "Play and organize your music collection"
-msgstr "Reproduïu i organitzeu la col·lecció de música"
+msgstr "Reproduïu i organitzeu la vostra col·lecció de música"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Music.desktop.in.in:12
@@ -44,17 +44,19 @@ msgstr "Música;Reproductor;"
 
 #: data/org.gnome.Music.metainfo.xml.in.in:7 gnomemusic/about.py:145
 msgid "The GNOME Project"
-msgstr ""
+msgstr "El projecte GNOME"
 
 #: data/org.gnome.Music.metainfo.xml.in.in:12
 msgid "An easy and pleasant way to play your music."
-msgstr ""
+msgstr "Una manera fàcil i agradable de reproduir música."
 
 #: data/org.gnome.Music.metainfo.xml.in.in:15
 msgid ""
 "Find tracks in your local collection, use automatically generated playlists "
 "or curate a fresh one."
 msgstr ""
+"Trobeu cançons a la vostra col·lecció local, utilitzeu llistes de "
+"reproducció generades automàticament o creeu-ne de noves."
 
 #: data/org.gnome.Music.gschema.xml:17
 msgid "Window size"
@@ -108,11 +110,13 @@ msgstr ""
 
 #: data/org.gnome.Music.gschema.xml:39
 msgid "Inhibit system suspend"
-msgstr ""
+msgstr "Inhibeix la suspensió del sistema"
 
 #: data/org.gnome.Music.gschema.xml:40
 msgid "Enables or disables inhibiting system suspend while playing music"
 msgstr ""
+"Habilita o inhabilita la suspensió del sistema durant la reproducció de "
+"música"
 
 #: data/ui/AlbumsSearchNavigationPage.blp:5 data/ui/SearchView.blp:93
 #: gnomemusic/views/albumsview.py:30
@@ -120,18 +124,12 @@ msgid "Albums"
 msgstr "Àlbums"
 
 #: data/ui/AlbumWidget.blp:47 data/ui/AlbumWidget.blp:56
-#, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Go to Albums"
 msgid "Go to album page"
-msgstr "Vés als àlbums"
+msgstr "Ves a la pàgina de l'àlbum"
 
 #: data/ui/AlbumWidget.blp:79 data/ui/AlbumWidget.blp:87
-#, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Go to Artists"
 msgid "Go to artist page"
-msgstr "Vés als artistes"
+msgstr "Ves a la pàgina d'artistes"
 
 #: data/ui/AlbumWidget.blp:123 data/ui/PlayerToolbar.blp:83
 #: data/ui/PlaylistControls.blp:99 gnomemusic/widgets/playertoolbar.py:127
@@ -144,16 +142,12 @@ msgid "_Play"
 msgstr "_Reprodueix"
 
 #: data/ui/AlbumWidget.blp:170
-#, fuzzy
-#| msgid "Favorite Songs"
 msgid "Add to _Favorite Songs"
-msgstr "Cançons preferides"
+msgstr "_Cançons preferides"
 
 #: data/ui/AlbumWidget.blp:175 data/ui/SongWidgetMenu.blp:17
-#, fuzzy
-#| msgid "_Add to Playlist"
 msgid "_Add to Playlist…"
-msgstr "_Afig a la llista de reproducció"
+msgstr "_Afig a la llista de reproducció…"
 
 #: data/ui/ArtistsSearchNavigationPage.blp:5 data/ui/SearchView.blp:41
 #: gnomemusic/views/artistsview.py:51
@@ -162,34 +156,27 @@ msgstr "Artistes"
 
 #: data/ui/HeaderBar.blp:15
 msgid "Menu"
-msgstr ""
+msgstr "Menú"
 
 #: data/ui/HeaderBar.blp:23 data/ui/SearchHeaderBar.blp:13
 msgid "Search"
-msgstr "Busca"
+msgstr "Cerca"
 
 #: data/ui/HeaderBar.blp:31 data/ui/PreferencesDialog.blp:5
 msgid "Preferences"
-msgstr ""
+msgstr "Preferències"
 
 #: data/ui/HeaderBar.blp:36
-#, fuzzy
-#| msgid "_Keyboard Shortcuts"
 msgid "Keyboard Shortcuts"
-msgstr "_Tecles de drecera"
+msgstr "Dreceres de teclat"
 
 #: data/ui/HeaderBar.blp:41
-#, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Help"
 msgid "Help"
 msgstr "Ajuda"
 
 #: data/ui/HeaderBar.blp:46
-#, fuzzy
-#| msgid "Music"
 msgid "About Music"
-msgstr "Música"
+msgstr "Quant al Música"
 
 #: data/ui/PlayerToolbar.blp:70
 msgid "Previous"
@@ -205,7 +192,7 @@ msgstr "_Suprimeix"
 
 #: data/ui/PlaylistControls.blp:15
 msgid "_Rename…"
-msgstr ""
+msgstr "_Canvia el nom…"
 
 #: data/ui/PlaylistControls.blp:30
 msgid "Playlist Name"
@@ -213,13 +200,11 @@ msgstr "Nom de la llista de reproducció"
 
 #: data/ui/PlaylistControls.blp:63
 msgid "_Done"
-msgstr ""
+msgstr "_Fet"
 
 #: data/ui/PlaylistDialog.blp:16
-#, fuzzy
-#| msgid "_Add to Playlist"
 msgid "Add to Playlist"
-msgstr "_Afig a la llista de reproducció"
+msgstr "Afig a la llista de reproducció"
 
 #: data/ui/PlaylistDialog.blp:27
 msgid "_Cancel"
@@ -231,17 +216,15 @@ msgstr "_Afig"
 
 #: data/ui/PlaylistDialog.blp:90
 msgid "Enter a name for your first playlist"
-msgstr "Introduïu un nom per la vostra primera llista de reproducció "
+msgstr "Introduïu un nom per a la vostra primera llista de reproducció"
 
 #: data/ui/PlaylistDialog.blp:112
 msgid "C_reate"
 msgstr "_Crea"
 
 #: data/ui/PlaylistDialog.blp:165
-#, fuzzy
-#| msgid "New Playlist"
 msgid "New Playlist…"
-msgstr "Llista de reproducció nova"
+msgstr "Llista de reproducció nova…"
 
 #: data/ui/PlaylistDialog.blp:175
 msgid "Add"
@@ -249,27 +232,23 @@ msgstr "Afig"
 
 #: data/ui/PreferencesDialog.blp:9
 msgid "Player Settings"
-msgstr ""
+msgstr "Paràmetres del reproductor"
 
 #: data/ui/PreferencesDialog.blp:12
-#, fuzzy
-#| msgid "Repeat Song"
 msgid "Repeat Mode"
-msgstr "Repeteix la cançó"
+msgstr "Mode de repetició"
 
 #: data/ui/PreferencesDialog.blp:16
 msgid "None"
-msgstr ""
+msgstr "Cap"
 
 #: data/ui/PreferencesDialog.blp:17
-#, fuzzy
-#| msgid "Songs"
 msgid "Song"
-msgstr "Cançons"
+msgstr "Cançó"
 
 #: data/ui/PreferencesDialog.blp:18
 msgid "All"
-msgstr "Totes"
+msgstr "Tots"
 
 #: data/ui/PreferencesDialog.blp:19 gnomemusic/utils.py:74
 msgid "Shuffle"
@@ -287,39 +266,35 @@ msgstr ""
 
 #: data/ui/PreferencesDialog.blp:30
 msgid "Disabled"
-msgstr ""
+msgstr "Inhabilitat"
 
 #: data/ui/PreferencesDialog.blp:31
 msgid "Album"
 msgstr "Àlbum"
 
 #: data/ui/PreferencesDialog.blp:32
-#, fuzzy
-#| msgid "Track Title"
 msgid "Track"
-msgstr "Títol de la peça"
+msgstr "Cançó"
 
 #: data/ui/PreferencesDialog.blp:39
 msgid "Power Settings"
-msgstr ""
+msgstr "Paràmetres de l'energia"
 
 #: data/ui/PreferencesDialog.blp:42
 msgid "Inhibit Suspend"
-msgstr ""
+msgstr "Inhibeix la suspensió"
 
 #: data/ui/PreferencesDialog.blp:43
 msgid "Only while playing"
-msgstr ""
+msgstr "Només quan s'estiga reproduint"
 
 #: data/ui/RepeatModeButton.blp:15
-#, fuzzy
-#| msgid "Repeat Song"
 msgid "Set Repeat Mode"
-msgstr "Repeteix la cançó"
+msgstr "Estableix el mode de repetició"
 
 #: data/ui/SearchView.blp:55 data/ui/SearchView.blp:107
 msgid "View All"
-msgstr ""
+msgstr "Mostra-ho tot"
 
 #: data/ui/SearchView.blp:144
 msgid "Songs"
@@ -333,12 +308,12 @@ msgstr "General"
 #: data/ui/shortcuts-dialog.blp:9
 msgctxt "shortcut window"
 msgid "Preferences"
-msgstr ""
+msgstr "Preferències"
 
 #: data/ui/shortcuts-dialog.blp:14
 msgctxt "shortcut window"
 msgid "Search"
-msgstr "Busca"
+msgstr "Cerca"
 
 #: data/ui/shortcuts-dialog.blp:19
 msgctxt "shortcut window"
@@ -346,18 +321,14 @@ msgid "Help"
 msgstr "Ajuda"
 
 #: data/ui/shortcuts-dialog.blp:24
-#, fuzzy
-#| msgid "_Keyboard Shortcuts"
 msgctxt "shortcut window"
 msgid "Keyboard shortcuts"
-msgstr "_Tecles de drecera"
+msgstr "Dreceres de teclat"
 
 #: data/ui/shortcuts-dialog.blp:29
-#, fuzzy
-#| msgid "_Quit"
 msgctxt "shortcut window"
 msgid "Quit"
-msgstr "I_x"
+msgstr "Ix"
 
 #: data/ui/shortcuts-dialog.blp:35
 msgctxt "shortcut window"
@@ -392,20 +363,17 @@ msgstr "Commuta la mescla"
 #: data/ui/shortcuts-dialog.blp:63
 msgctxt "shortcut window"
 msgid "Increase volume"
-msgstr ""
+msgstr "Apuja el volum"
 
 #: data/ui/shortcuts-dialog.blp:68
 msgctxt "shortcut window"
 msgid "Decrease volume"
-msgstr ""
+msgstr "Abaixa el volum"
 
 #: data/ui/shortcuts-dialog.blp:73
-#, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Toggle shuffle"
 msgctxt "shortcut window"
 msgid "Toggle mute"
-msgstr "Commuta la mescla"
+msgstr "Commuta el silenci"
 
 #: data/ui/shortcuts-dialog.blp:79
 msgctxt "shortcut window"
@@ -415,17 +383,17 @@ msgstr "Navegació"
 #: data/ui/shortcuts-dialog.blp:82
 msgctxt "shortcut window"
 msgid "Go to Albums"
-msgstr "Vés als àlbums"
+msgstr "Ves als àlbums"
 
 #: data/ui/shortcuts-dialog.blp:87
 msgctxt "shortcut window"
 msgid "Go to Artists"
-msgstr "Vés als artistes"
+msgstr "Ves als artistes"
 
 #: data/ui/shortcuts-dialog.blp:92
 msgctxt "shortcut window"
 msgid "Go to Playlists"
-msgstr "Vés a les llistes de reproducció"
+msgstr "Ves a les llistes de reproducció"
 
 #: data/ui/shortcuts-dialog.blp:97
 msgctxt "shortcut window"
@@ -438,15 +406,15 @@ msgstr "_Suprimeix de la llista de reproducció"
 
 #: data/ui/StatusNavigationPage.blp:35
 msgid "Welcome to Music"
-msgstr ""
+msgstr "Vos donem la benvinguda al Música"
 
 #: data/ui/VolumeButton.blp:13
 msgid "Adjust Volume"
-msgstr ""
+msgstr "Ajusta el volum"
 
 #: data/ui/VolumeButton.blp:29
 msgid "Mute/Unmute"
-msgstr ""
+msgstr "Silencia/No silencies"
 
 #. Translators should localize the following string which
 #. will be displayed at the bottom of the about box to give
@@ -454,12 +422,13 @@ msgstr ""
 #: gnomemusic/about.py:151
 msgid "translator-credits"
 msgstr ""
+"Jordi Mas i Hernandez <jmas@softcatala.org>\n"
+"Victor Dargallo <victordargallo@disroot.org>\n"
+"Xavi Ivars <xavi.ivars@gmail.com>"
 
 #: gnomemusic/about.py:155
-#, fuzzy
-#| msgid "Copyright © 2016 GNOME Music Developers"
 msgid "© The GNOME Music Developers"
-msgstr "Copyright © 2016 desenvolupadors del Música del GNOME"
+msgstr "© L'equip de desenvolupament del Música del GNOME"
 
 #. TRANSLATORS: this is a playlist name
 #: gnomemusic/grilowrappers/smartplaylist.py:116
@@ -483,34 +452,29 @@ msgstr "Afegits recentment"
 
 #. TRANSLATORS: this is a playlist name
 #: gnomemusic/grilowrappers/smartplaylist.py:357
-#, fuzzy
-#| msgid "Favorite Songs"
 msgid "Starred Songs"
-msgstr "Cançons preferides"
+msgstr "Cançons destacades"
 
 #. TRANSLATORS: this is a playlist name indicating that the
 #. files are not tagged enough to be displayed in the albums
 #. or artists views.
 #: gnomemusic/grilowrappers/smartplaylist.py:409
 msgid "Insufficiently Tagged"
-msgstr ""
+msgstr "No té prou etiquetes"
 
 #. TRANSLATORS: this is a playlist name
 #: gnomemusic/grilowrappers/smartplaylist.py:463
-#, fuzzy
-#| msgid "Songs"
 msgid "All Songs"
-msgstr "Cançons"
+msgstr "Totes les cançons"
 
 #: gnomemusic/gstplayer.py:435
 msgid "Unable to play the file"
 msgstr "No s'ha pogut reproduir el fitxer"
 
 #: gnomemusic/gstplayer.py:441
-#, fuzzy, python-brace-format
-#| msgid "_Find in %s"
+#, python-brace-format
 msgid "_Find in {}"
-msgstr "_Cerca a %s"
+msgstr "_Cerca a {}"
 
 #. TRANSLATORS: separator for two codecs
 #: gnomemusic/gstplayer.py:451
@@ -523,17 +487,15 @@ msgid ", "
 msgstr ", "
 
 #: gnomemusic/gstplayer.py:456
-#, fuzzy, python-brace-format
-#| msgid "%s is required to play the file, but is not installed."
-#| msgid_plural "%s are required to play the file, but are not installed."
+#, python-brace-format
 msgid "{} is required to play the file, but is not installed."
 msgid_plural "{} are required to play the file, but are not installed."
-msgstr[0] "Cal %s per reproduir el fitxer però no està instal·lat."
-msgstr[1] "Calen %s per reproduir el fitxer però no estan instal·lats."
+msgstr[0] "Cal {} per a reproduir el fitxer, però no està instal·lat."
+msgstr[1] "Calen {} per a reproduir el fitxer, però no estan instal·lats."
 
 #: gnomemusic/inhibitsuspend.py:69
 msgid "Playing music"
-msgstr ""
+msgstr "Reproducció de música"
 
 #: gnomemusic/playlisttoast.py:55
 #, python-brace-format
@@ -541,15 +503,13 @@ msgid "Playlist {} removed"
 msgstr "S'ha suprimit la llista de reproducció {}"
 
 #: gnomemusic/playlisttoast.py:56 gnomemusic/songtoast.py:65
-#, fuzzy
-#| msgid "_Undo"
 msgid "Undo"
-msgstr "_Desfés"
+msgstr "Desfés"
 
 #: gnomemusic/songtoast.py:64
 #, python-brace-format
 msgid "{} removed from {}"
-msgstr ""
+msgstr "{} suprimit de {}"
 
 #. Translators: "shuffle" causes tracks to play in random order.
 #: gnomemusic/utils.py:71
@@ -574,68 +534,62 @@ msgstr "Llistes de reproducció"
 
 #: gnomemusic/views/searchview.py:214
 msgid "No Search Started"
-msgstr ""
+msgstr "No s'ha iniciat cap cerca"
 
 #: gnomemusic/views/searchview.py:216
 msgid "Use the searchbar to start searching for albums, artists or songs"
-msgstr ""
+msgstr "Usa la barra de cerca per començar a cercar discos, artistes o cançons"
 
 #: gnomemusic/views/searchview.py:220
-#, fuzzy
-#| msgid "No music found"
 msgid "No Results Found"
-msgstr "No s'ha trobat música"
+msgstr "No s'ha trobat cap resultat"
 
 #: gnomemusic/views/searchview.py:222
 msgid "Try a different search"
-msgstr "Proveu una busca diferent"
+msgstr "Proveu una cerca diferent"
 
 #: gnomemusic/widgets/albumwidget.py:251
 #, python-brace-format
 msgid "{} minute"
 msgid_plural "{} minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} minut"
+msgstr[1] "{} minuts"
 
 #: gnomemusic/widgets/playertoolbar.py:124
 msgid "Pause"
 msgstr "Fes una pausa"
 
 #: gnomemusic/widgets/playlistcontrols.py:130
-#, fuzzy, python-brace-format
-#| msgid "%d Song"
-#| msgid_plural "%d Songs"
+#, python-brace-format
 msgid "{} Song"
 msgid_plural "{} Songs"
-msgstr[0] "%d cançó"
-msgstr[1] "%d cançons"
+msgstr[0] "{} cançó"
+msgstr[1] "{} cançons"
 
 #: gnomemusic/widgets/searchheaderbar.py:34
 msgid "Search songs, artists and albums"
-msgstr ""
+msgstr "Cerca cançons, artistes i discos"
 
 #. noqa: F841
 #: gnomemusic/widgets/songwidgetmenu.py:96
 msgid "_Open Location"
-msgstr ""
+msgstr "_Obri una ubicació"
 
 #. TRANSLATORS: A verb, to unmark a song as favorite
 #: gnomemusic/widgets/startoggle.py:37
 msgid "Unstar"
-msgstr ""
+msgstr "Trau el destacat"
 
 #. TRANSLATORS: A verb, to mark a song as favorite
 #: gnomemusic/widgets/startoggle.py:41
 msgid "Star"
-msgstr ""
+msgstr "Destaca"
 
 #: gnomemusic/widgets/statusnavigationpage.py:51
 msgid "Your XDG Music directory is not set."
 msgstr "El directori XDG de música no està configurat."
 
 #: gnomemusic/widgets/statusnavigationpage.py:56
-#, fuzzy
-#| msgid "Music folder"
 msgid "Music Folder"
 msgstr "Carpeta de la música"
 
@@ -643,22 +597,17 @@ msgstr "Carpeta de la música"
 #. a user's music folder. {} will be replaced with the
 #. translated text 'Music folder'
 #: gnomemusic/widgets/statusnavigationpage.py:60
-#, fuzzy, python-brace-format
-#| msgid "The contents of your %s will appear here."
+#, python-brace-format
 msgid "The contents of your {} will appear here."
-msgstr "Els continguts de %s apareixeran ací."
+msgstr "Els continguts de la {} apareixeran ací."
 
 #: gnomemusic/widgets/statusnavigationpage.py:114
-#, fuzzy
-#| msgid "No music found"
 msgid "No Music Found"
 msgstr "No s'ha trobat música"
 
 #: gnomemusic/widgets/statusnavigationpage.py:115
-#, fuzzy
-#| msgid "Try a different search"
 msgid "Try a Different Search"
-msgstr "Proveu una busca diferent"
+msgstr "Proveu una cerca diferent"
 
 #: gnomemusic/widgets/statusnavigationpage.py:119
 msgid "GNOME Music could not connect to Tracker."
