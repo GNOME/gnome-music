@@ -13,6 +13,7 @@ from gi.repository import Gio, Gtk, GLib, GObject, Tsparql
 from gnomemusic.corealbum import CoreAlbum
 from gnomemusic.coreartist import CoreArtist
 from gnomemusic.coredisc import CoreDisc
+from gnomemusic.coreobjectliststore import CoreObjectListStore
 from gnomemusic.coresong import CoreSong
 from gnomemusic.grilowrappers.localsearchplaylists import LocalSearchPlaylists
 from gnomemusic.trackerwrapper import TrackerWrapper
@@ -55,12 +56,12 @@ class LocalSearchWrapper(GObject.Object):
 
         self._albums_model = Gio.ListStore.new(CoreAlbum)
         self._artists_model = Gio.ListStore.new(CoreArtist)
-        self._songs_model = Gio.ListStore.new(CoreSong)
+        self._songs_model = CoreObjectListStore(CoreSong)
 
         cm = application.props.coremodel
         cm.props.albums_proxy.append(self._albums_model)
         cm.props.artists_proxy.append(self._artists_model)
-        cm.props.songs_proxy.append(self._songs_model)
+        cm.props.songs_proxy.append(self._songs_model.readonly())
 
         self._albums_search_model = Gtk.FilterListModel.new(self._albums_model)
         self._albums_search_model.set_filter(Gtk.AnyFilter())
@@ -71,7 +72,8 @@ class LocalSearchWrapper(GObject.Object):
         self._artists_search_model.set_filter(Gtk.AnyFilter())
         cm.props.artists_search_proxy.append(self._artists_search_model)
 
-        self._songs_search_model = Gtk.FilterListModel.new(self._songs_model)
+        self._songs_search_model = Gtk.FilterListModel.new(
+            self._songs_model.readonly())
         self._songs_search_model.set_filter(Gtk.AnyFilter())
         cm.props.songs_search_proxy.append(self._songs_search_model)
 
@@ -212,8 +214,7 @@ class LocalSearchWrapper(GObject.Object):
 
                 songs.append(coresong)
                 if len(songs) == self._SPLICE_SIZE:
-                    self._songs_model.splice(
-                        self._songs_model.get_n_items(), 0, songs)
+                    self._songs_model.extend(songs)
                     songs.clear()
 
                 try:
@@ -223,8 +224,7 @@ class LocalSearchWrapper(GObject.Object):
                         f"Error: {error.domain}, {error.message}")
                     has_next = False
 
-            self._songs_model.splice(
-                self._songs_model.get_n_items(), 0, songs)
+            self._songs_model.extend(songs)
             cursor.close()
 
             # Initialize the playlists subwrapper after the initial
@@ -241,23 +241,14 @@ class LocalSearchWrapper(GObject.Object):
     async def _fileid_event(self, event: Tsparql.NotifierEvent) -> None:
         event_type = event.get_event_type()
         urn = event.get_urn()
-        coresong_compare = CoreSong(self._application, {"id": urn})
         if event_type in [
                 Tsparql.NotifierEventType.CREATE,
                 Tsparql.NotifierEventType.UPDATE]:
             await self._add_song(urn)
-
-            found, position = self._songs_model.find_with_equal_func(
-                coresong_compare, self._find_equal_coreobject_urn)
-            if found:
-                coresong = self._songs_model.get_item(position)
+            if coresong := self._songs_model.get(urn):
                 await self._update_album(coresong)
         elif event_type == Tsparql.NotifierEventType.DELETE:
-            found, position = self._songs_model.find_with_equal_func(
-                coresong_compare, self._find_equal_coreobject_urn)
-            if found:
-                coresong = self._songs_model.get_item(position)
-                self._songs_model.remove(position)
+            if coresong := self._songs_model.remove_by_id(urn):
                 await self._update_album(coresong)
 
         if self._tsparql_playlists is not None:
@@ -295,16 +286,13 @@ class LocalSearchWrapper(GObject.Object):
                 self._log.warning(f"Error: {error.domain}, {error.message}")
                 has_next = False
 
-            coresong_compare = CoreSong(self._application, {"id": urn})
             while has_next:
                 cursor_dict = utils.dict_from_cursor(cursor)
-                coresong = CoreSong(self._application, cursor_dict)
 
-                found, position = self._songs_model.find_with_equal_func(
-                    coresong_compare, self._find_equal_coreobject_urn)
-                if found:
-                    self._songs_model.get_item(position).update(cursor_dict)
+                if existing := self._songs_model.get(urn):
+                    existing.update(cursor_dict)
                 else:
+                    coresong = CoreSong(self._application, cursor_dict)
                     self._songs_model.append(coresong)
 
                 try:

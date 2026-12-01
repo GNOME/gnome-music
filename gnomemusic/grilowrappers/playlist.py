@@ -12,6 +12,7 @@ from gnomemusic.coresong import CoreSong
 import gnomemusic.utils as utils
 if typing.TYPE_CHECKING:
     from gnomemusic.application import Application
+    from gnomemusic.coreobjectliststore import CoreObjectListStore
     from gnomemusic.trackerwrapper import TrackerWrapper
 
 
@@ -31,7 +32,7 @@ class Playlist(GObject.GObject):
     def __init__(
             self, cursor_dict: Dict[str, Any], query: str, tag_text: str,
             application: Application, tsparql_wrapper: TrackerWrapper,
-            songs_model: GLib.ListStore) -> None:
+            songs_model: CoreObjectListStore) -> None:
         super().__init__()
         """Initialize a playlist
 
@@ -41,7 +42,7 @@ class Playlist(GObject.GObject):
             of the playlist
        :param Application application: The Application instance
        :param TrackerWrapper tsparql_wrapper: The TrackerWrapper instance
-       :param GLib.ListStore songs_model: The songs model
+       :param CoreObjectListStore songs_model: The songs model
         """
         if cursor_dict:
             self.props.pl_id = cursor_dict.get("id")
@@ -139,14 +140,7 @@ class Playlist(GObject.GObject):
                 self.props.count = self._model.get_n_items()
 
     def _bind_to_main_song(self, coresong):
-        def equal_func(
-                coresong_compared: CoreSong,
-                coresong_provided: CoreSong) -> bool:
-            return coresong_compared == coresong_provided
-
-        success, position = self._songs_model.find_with_equal_func(
-            coresong, equal_func)
-        main_coresong = self._songs_model[position]
+        main_coresong = self._songs_model[coresong.props.id]
 
         # It is not necessary to bind all the CoreSong properties:
         # validation: short-lived playability check for local songs

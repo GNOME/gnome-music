@@ -16,6 +16,7 @@ import gnomemusic.utils as utils
 if typing.TYPE_CHECKING:
     from gi.repository import Gio
     from gnomemusic.application import Application
+    from gnomemusic.coreobjectliststore import CoreObjectListStore
     from gnomemusic.trackerwrapper import TrackerWrapper
 
 
@@ -25,7 +26,7 @@ class LocalSearchPlaylists(GObject.GObject):
 
     def __init__(
             self, application: Application, tsparql_wrapper: TrackerWrapper,
-            songs_model: Gio.ListStore) -> None:
+            songs_model: CoreObjectListStore) -> None:
         """Initialize LocalSearchPlaylists.
 
         :param Application application: Application instance
