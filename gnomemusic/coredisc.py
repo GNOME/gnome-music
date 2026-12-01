@@ -18,16 +18,18 @@ class CoreDisc(GObject.GObject):
 
     id = GObject.Property(type=str)
     disc_nr = GObject.Property(type=int, default=0)
+    title = GObject.Property(type=str, default=None)
     duration = GObject.Property(type=int, default=None)
 
     def __init__(
             self, application: Application, corealbum: CoreAlbum,
-            nr: int) -> None:
+            nr: int, title: str | None) -> None:
         """Initialize a CoreDisc object
 
         :param Application application: The application object
         :param CoreAlbum corealbum: The album to create a disc from
         :param int nr: The disc number to create an object for
+        :param str|None title The optional disc (sub-)title
         """
         super().__init__()
 
@@ -37,6 +39,7 @@ class CoreDisc(GObject.GObject):
 
         self.update(corealbum)
         self.props.disc_nr = nr
+        self.props.title = title
 
     def update(self, corealbum: CoreAlbum) -> None:
         self.props.id = corealbum.props.id
