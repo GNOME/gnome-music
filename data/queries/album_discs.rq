@@ -1,11 +1,13 @@
 # Inputs: album_id
 SELECT
   ?albumDiscNumber
+  ?albumDiscTitle
 WHERE {
   SERVICE <dbus:{bus_name}> {
     GRAPH tracker:Audio {
-      SELECT DISTINCT
-        nmm:setNumber(nmm:musicAlbumDisc(?song)) AS ?albumDiscNumber
+      SELECT
+        DISTINCT nmm:setNumber(nmm:musicAlbumDisc(?song)) AS ?albumDiscNumber
+        nie:title(nmm:musicAlbumDisc(?song)) as ?albumDiscTitle
       WHERE {
         ?song a nmm:MusicPiece;
                 nmm:musicAlbum ~album_id .

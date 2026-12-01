@@ -335,8 +335,9 @@ class LocalSearchWrapper(GObject.Object):
                 cursor_dict = utils.dict_from_cursor(cursor)
                 disc_nr = utils.get_int_from_cursor_dict(
                     cursor_dict, "albumDiscNumber")
+                disc_title = cursor_dict.get("albumDiscTitle")
                 coredisc = CoreDisc(
-                    self._application, corealbum, disc_nr)
+                    self._application, corealbum, disc_nr, disc_title)
 
                 disc_model.append(coredisc)
 
