@@ -50,6 +50,7 @@ class DiscBox(Gtk.ListBoxRow):
     }
 
     disc_nr = GObject.Property(type=int, default=1)
+    disc_title = GObject.Property(type=str, default=None)
 
     def __init__(
             self, application: Application, corealbum: CoreAlbum,
@@ -69,6 +70,9 @@ class DiscBox(Gtk.ListBoxRow):
 
         self._coredisc.bind_property(
             "disc-nr", self, "disc-nr",
+            GObject.BindingFlags.SYNC_CREATE)
+        self._coredisc.bind_property(
+            "title", self, "disc-title",
             GObject.BindingFlags.SYNC_CREATE)
 
         self._list_box.bind_model(self._model, self._create_widget)

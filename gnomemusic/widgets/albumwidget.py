@@ -189,7 +189,10 @@ class AlbumWidget(Adw.Bin):
 
     def _set_disc_header(
             self, row: Gtk.ListBoxRow, before: Gtk.ListBoxRow) -> None:
-        header_label = _(f"Disc {row.props.disc_nr}")
+        header_label = (
+            row.props.disc_title
+            if row.props.disc_title is not None
+            else _(f"Disc {row.props.disc_nr}"))
         header = Gtk.Label(label=header_label)
         header.props.xalign = 0.0
         header.props.halign = Gtk.Align.FILL
