@@ -1,0 +1,6 @@
+[forge]
+forge='gitlab'
+
+[project]
+vcs='git'
+default-license='GPL-2.0-or-later WITH GStreamer-exception-2008'
