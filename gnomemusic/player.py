@@ -161,12 +161,14 @@ class Player(GObject.GObject):
         self._gapless_set = False
 
     def _on_error(self, klass=None):
+        current_song = self.props.current_song
+        if current_song is not None:
+            current_song.props.validation = CoreSong.Validation.FAILED
+
         self.stop()
         self._gapless_set = False
 
-        current_song = self.props.current_song
-        current_song.props.validation = CoreSong.Validation.FAILED
-        if (self.has_next
+        if (self.props.has_next
                 and self.props.repeat_mode != RepeatMode.SONG):
             self.next()
 
