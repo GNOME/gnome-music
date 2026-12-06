@@ -50,14 +50,15 @@ class Queue(GObject.GObject):
 
         self._validation_songs: Dict[str, CoreSong] = {}
         self._discoverer = GstPbutils.Discoverer()
-        self._discoverer.connect("discovered", self._on_discovered)
+        self._discoverer.connect("discovered", self._on_discovered, weak=True)
         self._discoverer.start()
 
         self._coremodel = self._app.props.coremodel
         self._model = self._coremodel.props.queue
         self._model_recent = self._coremodel.props.recent_queue
 
-        self._coremodel.connect("queue-loaded", self._on_queue_loaded)
+        self._coremodel.connect(
+            "queue-loaded", self._on_queue_loaded, weak=True)
 
         self.connect("notify::repeat-mode", self._on_repeat_mode_changed)
 

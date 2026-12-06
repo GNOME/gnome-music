@@ -48,11 +48,13 @@ class CoverPaintable(GObject.GObject, Gdk.Paintable):
         self._style_manager = Adw.StyleManager.get_default()
         self._texture = None
         self._texture_cache = TextureCache()
-        self._texture_cache.connect("texture", self._on_texture_cache)
+        self._texture_cache.connect(
+            "texture", self._on_texture_cache, weak=True)
         self._thumbnail_id = 0
         self._widget = widget
 
-        self._style_manager.connect("notify::dark", self._on_dark_changed)
+        self._style_manager.connect(
+            "notify::dark", self._on_dark_changed, weak=True)
 
     def do_snapshot(self, snapshot: Gtk.Snapshot, w: float, h: float) -> None:
         if self._texture is not None:
@@ -163,7 +165,7 @@ class CoverPaintable(GObject.GObject, Gdk.Paintable):
 
         self._coreobject = coreobject
         self._thumbnail_id = self._coreobject.connect(
-            "notify::thumbnail", self._on_thumbnail_changed)
+            "notify::thumbnail", self._on_thumbnail_changed, weak=True)
 
         if self._coreobject.props.thumbnail is not None:
             self._on_thumbnail_changed(self._coreobject, None)

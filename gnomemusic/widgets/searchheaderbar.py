@@ -37,13 +37,17 @@ class SearchHeaderBar(Adw.Bin):
         self._search_header_bar.props.title_widget = self._entry
 
         self.bind_property("search-text", self._entry, "text")
-        self.connect("notify::search-text", self._on_search_text_changed)
+        self.connect(
+            "notify::search-text", self._on_search_text_changed, weak=True)
 
         self.connect(
-            "notify::search-mode-active", self._on_search_mode_changed)
-        self.connect("notify::search-state", self._search_state_changed)
+            "notify::search-mode-active", self._on_search_mode_changed,
+            weak=True)
+        self.connect(
+            "notify::search-state", self._search_state_changed, weak=True)
 
-        self._entry.connect("search-changed", self._search_entry_changed)
+        self._entry.connect(
+            "search-changed", self._search_entry_changed, weak=True)
 
         shortcut_controller = Gtk.ShortcutController.new()
         self._entry.add_controller(shortcut_controller)

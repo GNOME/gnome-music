@@ -70,7 +70,8 @@ class Window(Adw.ApplicationWindow):
             | GObject.BindingFlags.SYNC_CREATE)
 
         self._search.connect(
-            "notify::search-mode-active", self._on_search_mode_changed)
+            "notify::search-mode-active", self._on_search_mode_changed,
+            weak=True)
 
         self._player_toolbar.props.player = self._player
 
@@ -79,10 +80,10 @@ class Window(Adw.ApplicationWindow):
         self._navigation_view.add(self._status_navpage)
 
         self._app.props.coremodel.connect(
-            "notify::songs-available", self._on_songs_available)
+            "notify::songs-available", self._on_songs_available, weak=True)
 
         self._app.props.coregrilo.connect(
-            "notify::tracker-available", self._on_tracker_available)
+            "notify::tracker-available", self._on_tracker_available, weak=True)
 
         def notify() -> bool:
             self._startup_timeout_id = 0
@@ -202,7 +203,7 @@ class Window(Adw.ApplicationWindow):
 
         for action, callback, accel in action_entries:
             simple_action = Gio.SimpleAction.new(action, None)
-            simple_action.connect("activate", callback)
+            simple_action.connect("activate", callback, weak=True)
             self.add_action(simple_action)
             if accel:
                 shortcut = Gtk.Shortcut.new(

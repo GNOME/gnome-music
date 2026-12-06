@@ -47,7 +47,7 @@ class NotificationManager(GObject.Object):
 
         if self._window is None:
             application.connect(
-                "notify::window", self._on_window_changed)
+                "notify::window", self._on_window_changed, weak=True)
 
     def _on_window_changed(self, klass, value):
         self._window = self._application.props.window

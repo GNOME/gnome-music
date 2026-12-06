@@ -86,6 +86,7 @@ class AlbumArt(GObject.GObject):
             self._corealbum.props.thumbnail = thumb_file.get_uri()
         else:
             embedded = EmbeddedArt()
-            embedded.connect("art-found", self._on_embedded_art_found)
+            embedded.connect(
+                "art-found", self._on_embedded_art_found, weak=True)
             await self._limiter.wait()
             embedded.query(self._corealbum, self._album)

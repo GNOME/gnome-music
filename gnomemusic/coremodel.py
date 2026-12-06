@@ -163,7 +163,7 @@ class CoreModel(GObject.GObject):
         self._search: Search = application.props.search
 
         self._songs_model.connect(
-            "items-changed", self._on_songs_items_changed)
+            "items-changed", self._on_songs_items_changed, weak=True)
 
     def _on_songs_items_changed(self, model, position, removed, added):
         available = self.props.songs_available
@@ -238,11 +238,11 @@ class CoreModel(GObject.GObject):
                 GObject.BindingFlags.BIDIRECTIONAL
                 | GObject.BindingFlags.SYNC_CREATE)
 
-        def _on_items_changed(model, position, removed, added):
+        def _on_items_changed(self, position, removed, added):
             songs_list = []
             if added > 0:
                 for i in list(range(added)):
-                    coresong = model[position + i]
+                    coresong = self._current_queue_model[position + i]
                     song = CoreSong(
                         self._application, coresong.props.cursor_dict)
                     _bind_song_properties(coresong, song)
@@ -321,8 +321,8 @@ class CoreModel(GObject.GObject):
             0, self._queue_model.get_n_items(), songs_added)
 
         if self._current_queue_model is not None:
-            self._player_signal_id = self._current_queue_model.connect(
-                "items-changed", _on_items_changed)
+            self._player_signal_id = self._current_queue_model.connect_object(
+                "items-changed", _on_items_changed, self)
         self._previous_queue_model = model
 
         self.emit("queue-loaded", queue_type)

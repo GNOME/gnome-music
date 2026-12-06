@@ -122,7 +122,7 @@ class LocalSearchWrapper(GObject.Object):
         utils.create_idle_task(self._init_songs_model())
 
         self._notifier = self._tsparql_wrapper.props.miner_fs.create_notifier()
-        self._notifier.connect("events", self._on_notifier_event)
+        self._notifier.connect("events", self._on_notifier_event, weak=True)
 
     def _prepare_statement(self, resource_path: str) -> str:
         """Helper to insert bus name and location filter in query"""

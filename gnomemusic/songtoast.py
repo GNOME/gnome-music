@@ -66,7 +66,7 @@ class SongToast(GObject.Object):
         application.props.window.install_action(
             "toast.undo", None, self._toast_undo_cb)
 
-        toast.connect("dismissed", self._on_dismissed)
+        toast.connect("dismissed", self._on_dismissed, weak=True)
         playlist.stage_song_deletion(self._coresong, position)
 
         application.props.window._toast_overlay.add_toast(toast)

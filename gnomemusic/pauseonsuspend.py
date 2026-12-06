@@ -38,7 +38,8 @@ class PauseOnSuspend(GObject.GObject):
         self._file_descriptor: int = -1
         self._suspend_proxy: Optional[Gio.DBusProxy] = None
         self._previous_state: Playback = self._player.props.state
-        self._player.connect("notify::state", self._on_player_state_changed)
+        self._player.connect(
+            "notify::state", self._on_player_state_changed, weak=True)
 
         asyncio.create_task(self._init_pause_on_suspend())
 
@@ -92,7 +93,7 @@ class PauseOnSuspend(GObject.GObject):
                 "Inhibit", variant, Gio.DBusCallFlags.NONE, -1)
             self._file_descriptor = var.out_fd_list.get(0)
             self._conn_signal_id = self._suspend_proxy.connect(
-                "g-signal", self._pause_playing)
+                "g-signal", self._pause_playing, weak=True)
         except GLib.Error as error:
             self._log.warning(
                 f"Error: Failed to finish proxy call: {error.message}")

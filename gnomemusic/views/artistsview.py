@@ -71,15 +71,16 @@ class ArtistsView(Adw.Bin):
         self._selection_model = Gtk.SingleSelection.new(self._model)
         self._sidebar.props.model = self._selection_model
         artist_item_factory = Gtk.SignalListItemFactory()
-        artist_item_factory.connect("setup", self._on_list_view_setup)
-        artist_item_factory.connect("bind", self._on_list_view_bind)
+        artist_item_factory.connect(
+            "setup", self._on_list_view_setup, weak=True)
+        artist_item_factory.connect("bind", self._on_list_view_bind, weak=True)
         self._sidebar.props.factory = artist_item_factory
 
         self._artist_album = ArtistAlbumsWidget(application)
         self._artist_view.props.child = self._artist_album
 
         self._selection_model.connect_after(
-            "items-changed", self._on_model_items_changed)
+            "items-changed", self._on_model_items_changed, weak=True)
         self._on_model_items_changed(self._selection_model, 0, 0, 0)
 
     def _on_list_view_setup(
@@ -87,10 +88,10 @@ class ArtistsView(Adw.Bin):
             list_item: Gtk.ListItem) -> None:
         list_item.props.child = ArtistTile()
 
-        def _on_clicked(artist_tile: ArtistTile) -> None:
+        def _on_clicked(self) -> None:
             self._sidebar.emit("activate", list_item.props.position)
 
-        list_item.props.child.connect("clicked", _on_clicked)
+        list_item.props.child.connect_object("clicked", _on_clicked, self)
 
     def _on_list_view_bind(
             self, factory: Gtk.SignalListItemFactory,

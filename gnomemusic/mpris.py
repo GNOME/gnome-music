@@ -26,7 +26,7 @@ import asyncio
 import re
 import typing
 
-from gi.repository import Gio, GLib
+from gi.repository import Gio, GLib, GObject
 
 from gnomemusic.gstplayer import Playback
 from gnomemusic.player import RepeatMode
@@ -41,7 +41,7 @@ if typing.TYPE_CHECKING:
     from gnomemusic.player import Player
 
 
-class DBusInterface:
+class DBusInterface(GObject.Object):
 
     def __init__(self, name, path, application):
         """Etablish a D-Bus session connection
@@ -50,6 +50,7 @@ class DBusInterface:
         :param str path: object path
         :param GtkApplication application: The Application object
         """
+        super().__init__()
         self._con: Gio.DBusConnection
         self._log = application.props.log
         self._path = path
@@ -294,29 +295,31 @@ class MPRIS(DBusInterface):
         self._log = app.props.log
         self._player = app.props.player
         self._player.connect(
-            'song-changed', self._on_current_song_changed)
-        self._player.connect('notify::state', self._on_player_state_changed)
+            'song-changed', self._on_current_song_changed, weak=True)
         self._player.connect(
-            'notify::repeat-mode', self._on_repeat_mode_changed)
-        self._player.connect('seek-finished', self._on_seek_finished)
+            'notify::state', self._on_player_state_changed, weak=True)
+        self._player.connect(
+            'notify::repeat-mode', self._on_repeat_mode_changed, weak=True)
+        self._player.connect(
+            'seek-finished', self._on_seek_finished, weak=True)
 
         self._coremodel = app.props.coremodel
         self._queue_model = self._coremodel.props.queue
         self._queue_model_changed_id = None
 
         self._coremodel.connect(
-            "queue-loaded", self._on_queue_changed)
+            "queue-loaded", self._on_queue_changed, weak=True)
 
         self._playlists_model = self._coremodel.props.playlists_sort
         n_items = self._playlists_model.get_n_items()
         self._on_playlists_items_changed(
             self._playlists_model, 0, n_items, n_items)
         self._playlists_model.connect(
-            "items-changed", self._on_playlists_items_changed)
+            "items-changed", self._on_playlists_items_changed, weak=True)
 
         self._recent_queue = self._coremodel.props.recent_queue
         self._recent_queue.connect(
-            "items-changed", self._on_recent_queue_changed)
+            "items-changed", self._on_recent_queue_changed, weak=True)
 
         self._path_list = []
         self._metadata_list = []
@@ -386,7 +389,7 @@ class MPRIS(DBusInterface):
         if (art_url == "generic"
                 and self._current_coresong == coresong):
             self._thumbnail_id = coresong.connect(
-                "notify::thumbnail", self._on_thumbnail_changed)
+                "notify::thumbnail", self._on_thumbnail_changed, weak=True)
         else:
             metadata['mpris:artUrl'] = GLib.Variant('s', art_url)
 
@@ -509,7 +512,7 @@ class MPRIS(DBusInterface):
 
         if self._queue_model_changed_id is None:
             self._queue_model_changed_id = self._queue_model.connect_after(
-                "items-changed", self._on_queue_model_changed)
+                "items-changed", self._on_queue_model_changed, weak=True)
 
         self._on_queue_model_changed(self._queue_model, 0, 0, 0)
 
@@ -590,9 +593,10 @@ class MPRIS(DBusInterface):
         if added > 0:
             for i in range(added):
                 playlist = model[position + i]
-                playlist.connect("notify::title", self._on_playlist_renamed)
                 playlist.connect(
-                    "notify::active", self._on_queue_changed)
+                    "notify::title", self._on_playlist_renamed, weak=True)
+                playlist.connect(
+                    "notify::active", self._on_queue_changed, weak=True)
 
         playlist_count = model.get_n_items()
         properties = {"PlaylistCount": GLib.Variant("u", playlist_count)}
@@ -747,12 +751,12 @@ class MPRIS(DBusInterface):
 
     def _load_queue(self, playlist):
         def _on_playlist_loaded(
-                coremodel: CoreModel, queue_type: Queue.Type) -> None:
+                self, queue_type: Queue.Type) -> None:
             self._player.play()
             self._coremodel.disconnect(loaded_id)
 
-        loaded_id = self._coremodel.connect(
-            "queue-loaded", _on_playlist_loaded)
+        loaded_id = self._coremodel.connect_object(
+            "queue-loaded", _on_playlist_loaded, self)
         self._coremodel.props.active_core_object = playlist
 
     def _activate_playlist(self, playlist_path):
@@ -769,15 +773,16 @@ class MPRIS(DBusInterface):
         if selected_playlist is None:
             return
 
-        def _on_playlist_model_loaded(playlist):
+        def _on_playlist_model_loaded(self, playlist):
             playlist.disconnect(signal_id)
             self._load_queue(playlist)
 
         if selected_playlist.props.model.get_n_items() > 0:
             self._load_queue(selected_playlist)
         else:
-            signal_id = selected_playlist.connect(
-                "queue-loaded", _on_playlist_model_loaded)
+            signal_id = selected_playlist.connect_object(
+                "queue-loaded", _on_playlist_model_loaded,
+                self, selected_playlist)
 
     def _get_playlists(self, index, max_count, order, reverse):
         """Gets a set of playlists (MPRIS Method).

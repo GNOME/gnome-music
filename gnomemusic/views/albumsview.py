@@ -44,8 +44,8 @@ class AlbumsView(Adw.Bin):
         self._navigation_view = self._window.props.navigation_view
 
         list_item_factory = Gtk.SignalListItemFactory()
-        list_item_factory.connect("setup", self._setup_list_item)
-        list_item_factory.connect("bind", self._bind_list_item)
+        list_item_factory.connect("setup", self._setup_list_item, weak=True)
+        list_item_factory.connect("bind", self._bind_list_item, weak=True)
 
         self._gridview.props.factory = list_item_factory
 
@@ -53,7 +53,7 @@ class AlbumsView(Adw.Bin):
             self._application.props.coremodel.props.albums_sort)
         self._gridview.props.model = selection_model
 
-        self._gridview.connect("activate", self._on_album_activated)
+        self._gridview.connect("activate", self._on_album_activated, weak=True)
 
     def _on_album_activated(
             self, gridview: Gtk.GridView, position: int) -> None:

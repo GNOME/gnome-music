@@ -73,10 +73,11 @@ class Player(GObject.GObject):
 
         self._queue_model = self._app.props.coremodel.props.queue
         self._queue_model.connect(
-            "items-changed", self._on_queue_model_items_changed)
+            "items-changed", self._on_queue_model_items_changed, weak=True)
 
         self._settings = application.props.settings
-        self._settings.connect("changed::repeat", self._on_repeat_mode_changed)
+        self._settings.connect(
+            "changed::repeat", self._on_repeat_mode_changed, weak=True)
 
         self._repeat = RepeatMode(self._settings.get_enum("repeat"))
         self.bind_property(
@@ -86,12 +87,16 @@ class Player(GObject.GObject):
         self._new_clock = True
 
         self._gst_player = GstPlayer(application)
-        self._gst_player.connect("about-to-finish", self._on_about_to_finish)
-        self._gst_player.connect('clock-tick', self._on_clock_tick)
-        self._gst_player.connect('eos', self._on_eos)
-        self._gst_player.connect("error", self._on_error)
-        self._gst_player.connect('seek-finished', self._on_seek_finished)
-        self._gst_player.connect("stream-start", self._on_stream_start)
+        self._gst_player.connect(
+            "about-to-finish", self._on_about_to_finish, weak=True)
+        self._gst_player.connect(
+            'clock-tick', self._on_clock_tick, weak=True)
+        self._gst_player.connect('eos', self._on_eos, weak=True)
+        self._gst_player.connect("error", self._on_error, weak=True)
+        self._gst_player.connect(
+            'seek-finished', self._on_seek_finished, weak=True)
+        self._gst_player.connect(
+            "stream-start", self._on_stream_start, weak=True)
         self._gst_player.bind_property(
             'duration', self, 'duration', GObject.BindingFlags.SYNC_CREATE)
         self._gst_player.bind_property(

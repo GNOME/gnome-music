@@ -75,10 +75,10 @@ class PlayerToolbar(Gtk.ActionBar):
         self._player = player
         self._progress_scale.props.player = self._player
 
-        self._player.connect('song-changed', self._update_view)
+        self._player.connect('song-changed', self._update_view, weak=True)
         self._player.connect(
-            "notify::repeat-mode", self._on_repeat_mode_changed)
-        self._player.connect('notify::state', self._sync_playing)
+            "notify::repeat-mode", self._on_repeat_mode_changed, weak=True)
+        self._player.connect('notify::state', self._sync_playing, weak=True)
         self._repeat_mode_button.props.player = self._player
 
         self._player.bind_property(

@@ -88,7 +88,8 @@ class CoreAlbum(GObject.GObject):
     def model(self):
         if self._model is None:
             self._model = self._get_album_model()
-            self._model.connect("items-changed", self._on_list_items_changed)
+            self._model.connect(
+                "items-changed", self._on_list_items_changed, weak=True)
             self._model.items_changed(0, 0, self._model.get_n_items())
 
         return self._model
@@ -99,7 +100,8 @@ class CoreAlbum(GObject.GObject):
                 for i in range(added):
                     coredisc = model[position + i]
                     coredisc.connect(
-                        "notify::duration", self._on_duration_changed)
+                        "notify::duration", self._on_duration_changed,
+                        weak=True)
 
     def _on_duration_changed(self, coredisc, duration):
         duration = 0

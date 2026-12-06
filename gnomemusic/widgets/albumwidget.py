@@ -98,7 +98,7 @@ class AlbumWidget(Adw.Bin):
         )
         for (name, callback) in actions:
             action = Gio.SimpleAction.new(name, None)
-            action.connect("activate", callback)
+            action.connect("activate", callback, weak=True)
             action_group.add_action(action)
 
         self.insert_action_group("album", action_group)
@@ -143,9 +143,9 @@ class AlbumWidget(Adw.Bin):
         self._artist_label.props.tooltip_text = artist
 
         self._duration_signal_id = self._corealbum.connect(
-            "notify::duration", self._on_release_info_changed)
+            "notify::duration", self._on_release_info_changed, weak=True)
         self._year_signal_id = self._corealbum.connect(
-            "notify::year", self._on_release_info_changed)
+            "notify::year", self._on_release_info_changed, weak=True)
         self._set_composer_label()
         # In case the duration is no longer changing, make sure it is
         # displayed.
@@ -153,7 +153,7 @@ class AlbumWidget(Adw.Bin):
 
         self._album_model = self._corealbum.props.model
         self._model_signal_id = self._album_model.connect_after(
-            "items-changed", self._on_model_items_changed)
+            "items-changed", self._on_model_items_changed, weak=True)
         self._disc_list_box.set_header_func(self._set_disc_header)
         self._disc_list_box.bind_model(self._album_model, self._create_widget)
 
@@ -199,7 +199,7 @@ class AlbumWidget(Adw.Bin):
 
     def _create_widget(self, disc: CoreDisc) -> DiscBox:
         disc_box = DiscBox(self._application, self._corealbum, disc)
-        disc_box.connect('song-activated', self._song_activated)
+        disc_box.connect('song-activated', self._song_activated, weak=True)
 
         return disc_box
 
@@ -263,11 +263,12 @@ class AlbumWidget(Adw.Bin):
         signal_id = 0
 
         def _on_queue_loaded(
-                coremodel: CoreModel, queue_type: Queue.Type) -> None:
+                self, queue_type: Queue.Type) -> None:
             self._coremodel.disconnect(signal_id)
             self._player.play(coresong)
 
-        signal_id = self._coremodel.connect("queue-loaded", _on_queue_loaded)
+        signal_id = self._coremodel.connect_object(
+            "queue-loaded", _on_queue_loaded, self)
         self._coremodel.props.active_core_object = coreobject
 
     def _song_activated(

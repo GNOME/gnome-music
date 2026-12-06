@@ -115,7 +115,7 @@ class TextureCache(GObject.GObject):
 
         self._art_loader = MediaArtLoader()
         self._art_loading_id = self._art_loader.connect(
-            "finished", self._on_art_loading_finished, uri)
+            "finished", self._on_art_loading_finished, uri, weak=True)
         self._art_loader.start(uri)
 
     @classmethod

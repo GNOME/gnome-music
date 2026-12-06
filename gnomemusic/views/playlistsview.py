@@ -71,7 +71,8 @@ class PlaylistsView(Adw.Bin):
         self._sidebar.bind_model(self._model, self._add_playlist_to_sidebar)
 
         self._coremodel.connect(
-            "notify::active-core-object", self._on_active_core_object_changed)
+            "notify::active-core-object", self._on_active_core_object_changed,
+            weak=True)
 
         self._model.connect("items-changed", self._on_playlists_model_changed)
         self._on_playlists_model_changed(self._model, 0, 0, 0)

@@ -64,12 +64,14 @@ class PlaylistsWidget(Gtk.Box):
         self._playlists_view = playlists_view
 
         self._playlists_view.connect(
-            "notify::current-playlist", self._on_current_playlist_changed)
+            "notify::current-playlist", self._on_current_playlist_changed,
+            weak=True)
 
         self._pl_ctrls.props.application = application
 
         playlist_play_action = self._window.lookup_action("playlist_play")
-        playlist_play_action.connect("activate", self._on_play_playlist)
+        playlist_play_action.connect(
+            "activate", self._on_play_playlist, weak=True)
 
         self._coremodel.connect(
             "smart-playlist-change", self._on_smart_playlist_change)
@@ -94,7 +96,8 @@ class PlaylistsWidget(Gtk.Box):
             self._application, song_widget, playlist)
 
         if can_dnd is True:
-            song_widget.connect("widget_moved", self._on_song_widget_moved)
+            song_widget.connect(
+                "widget_moved", self._on_song_widget_moved, weak=True)
 
         return song_widget
 
@@ -109,13 +112,13 @@ class PlaylistsWidget(Gtk.Box):
         signal_id = None
 
         def _on_queue_loaded(
-                coremodel: CoreModel, queue_type: Queue.Type) -> None:
+                self, queue_type: Queue.Type) -> None:
             self._player.play(coresong)
             self._coremodel.disconnect(signal_id)
 
         current_playlist = self._playlists_view.props.current_playlist
-        signal_id = self._coremodel.connect(
-            "queue-loaded", _on_queue_loaded)
+        signal_id = self._coremodel.connect_object(
+            "queue-loaded", _on_queue_loaded, self)
         self._coremodel.props.active_core_object = current_playlist
 
     def _on_song_widget_moved(self, target, source_position):

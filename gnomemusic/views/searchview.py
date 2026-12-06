@@ -98,10 +98,10 @@ class SearchView(Adw.NavigationPage):
             GObject.BindingFlags.BIDIRECTIONAL
             | GObject.BindingFlags.SYNC_CREATE)
         self.connect(
-            "notify::search-state", self._on_search_state_changed)
+            "notify::search-state", self._on_search_state_changed, weak=True)
 
         self._navigation_view.connect(
-            "replaced", self._on_navigation_view_replaced)
+            "replaced", self._on_navigation_view_replaced, weak=True)
 
         self._album_model = self._coremodel.props.albums_search
         self._artist_model = self._coremodel.props.artists_search
@@ -110,7 +110,7 @@ class SearchView(Adw.NavigationPage):
         self._artist_slice = Gtk.SliceListModel.new(self._artist_model, 0, 6)
 
         self._model.connect_after(
-            "items-changed", self._on_model_items_changed)
+            "items-changed", self._on_model_items_changed, weak=True)
         self._songs_listbox.bind_model(self._model, self._create_song_widget)
         self._on_model_items_changed(self._model, 0, 0, 0)
 
@@ -120,14 +120,14 @@ class SearchView(Adw.NavigationPage):
             | GObject.BindingFlags.SYNC_CREATE)
 
         self._album_slice.connect_after(
-            "items-changed", self._on_album_model_items_changed)
+            "items-changed", self._on_album_model_items_changed, weak=True)
         self._album_flowbox.bind_model(
             self._album_slice, self._create_album_cover)
         self._application.props.window.connect(
-            "notify::default-width", self._on_window_width_change)
+            "notify::default-width", self._on_window_width_change, weak=True)
 
         self._artist_slice.connect_after(
-            "items-changed", self._on_artist_model_items_changed)
+            "items-changed", self._on_artist_model_items_changed, weak=True)
         self._artist_flowbox.bind_model(
             self._artist_slice, self._create_artist_widget)
 

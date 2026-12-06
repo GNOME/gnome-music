@@ -21,8 +21,8 @@ class StarToggle(Gtk.ToggleButton):
         self.add_css_class("flat")
         self.add_css_class("circular")
 
-        self.connect("toggled", self._update)
-        self.connect("clicked", self._on_clicked)
+        self.connect("toggled", self._update, weak=True)
+        self.connect("clicked", self._on_clicked, weak=True)
 
         self._update(self)
 

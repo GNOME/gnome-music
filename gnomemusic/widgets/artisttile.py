@@ -65,7 +65,7 @@ class ArtistTile(Gtk.Box):
         self.bind_property('text', self._label, 'tooltip-text')
 
         ctrl = Gtk.GestureClick()
-        ctrl.connect("pressed", self._on_button_pressed)
+        ctrl.connect("pressed", self._on_button_pressed, weak=True)
         self.add_controller(ctrl)
 
     def _on_button_pressed(

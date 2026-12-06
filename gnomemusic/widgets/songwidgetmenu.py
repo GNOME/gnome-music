@@ -84,7 +84,7 @@ class SongWidgetMenu(Gtk.PopoverMenu):
 
         for name, callback in action_entries:
             action = Gio.SimpleAction.new(name, None)
-            action.connect("activate", callback)
+            action.connect("activate", callback, weak=True)
             action_group.add_action(action)
 
         self.insert_action_group("songwidget", action_group)
@@ -94,12 +94,12 @@ class SongWidgetMenu(Gtk.PopoverMenu):
         signal_id = 0
 
         def _on_queue_loaded(
-                coremodel: CoreModel, queue_type: Queue.Type) -> None:
+                self, queue_type: Queue.Type) -> None:
             self._player.play(self._coresong)
             self._coremodel.disconnect(signal_id)
 
-        signal_id = self._coremodel.connect(
-            "queue-loaded", _on_queue_loaded)
+        signal_id = self._coremodel.connect_object(
+            "queue-loaded", _on_queue_loaded, self)
         self._coremodel.props.active_core_object = self._coreobject
 
     def _add_to_playlist(self, action: Gio.Simple, param: Any) -> None:

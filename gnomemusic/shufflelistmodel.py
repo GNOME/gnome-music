@@ -37,7 +37,7 @@ class ShuffleListModel(GObject.GObject, Gio.ListModel):
         self._log = MusicLogger()
 
         self._model = model
-        self._model.connect("items-changed", self._on_items_changed)
+        self._model.connect("items-changed", self._on_items_changed, weak=True)
 
         self._shuffle_values: list[int] = []
 

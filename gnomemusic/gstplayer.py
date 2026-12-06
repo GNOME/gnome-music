@@ -75,23 +75,29 @@ class GstPlayer(GObject.GObject):
         self._setup_replaygain()
 
         self._settings.connect(
-            "changed::replaygain", self._on_replaygain_setting_changed)
+            "changed::replaygain", self._on_replaygain_setting_changed,
+            weak=True)
         self._settings.emit("changed", "replaygain")
 
         self._bus = self._player.get_bus()
         self._bus.add_signal_watch()
-        self._bus.connect('message::async-done', self._on_async_done)
-        self._bus.connect("message::buffering", self._on_bus_buffering)
         self._bus.connect(
-            "message::duration-changed", self._on_duration_changed)
-        self._bus.connect('message::error', self._on_bus_error)
-        self._bus.connect('message::element', self._on_bus_element)
-        self._bus.connect('message::eos', self._on_bus_eos)
-        self._bus.connect('message::new-clock', self._on_new_clock)
-        self._bus.connect("message::state-changed", self._on_state_changed)
-        self._bus.connect("message::stream-start", self._on_bus_stream_start)
+            'message::async-done', self._on_async_done, weak=True)
+        self._bus.connect(
+            "message::buffering", self._on_bus_buffering, weak=True)
+        self._bus.connect(
+            "message::duration-changed", self._on_duration_changed, weak=True)
+        self._bus.connect('message::error', self._on_bus_error, weak=True)
+        self._bus.connect('message::element', self._on_bus_element, weak=True)
+        self._bus.connect('message::eos', self._on_bus_eos, weak=True)
+        self._bus.connect('message::new-clock', self._on_new_clock, weak=True)
+        self._bus.connect(
+            "message::state-changed", self._on_state_changed, weak=True)
+        self._bus.connect(
+            "message::stream-start", self._on_bus_stream_start, weak=True)
 
-        self._player.connect("about-to-finish", self._on_about_to_finish)
+        self._player.connect(
+            "about-to-finish", self._on_about_to_finish, weak=True)
 
         self._state = Playback.STOPPED
 
@@ -376,12 +382,6 @@ class GstPlayer(GObject.GObject):
         active_window = self._application.props.active_window
         dialog = MissingCodecsDialog(active_window, install_helper_name)
 
-        def on_dialog_response(dialog, response_type):
-            if response_type == Gtk.ResponseType.ACCEPT:
-                self._start_plugin_installation(missing_plugin_messages, False)
-
-            dialog.destroy()
-
         descriptions = []
         get_description = GstPbutils.missing_plugin_message_get_description
         for message in missing_plugin_messages:
@@ -389,8 +389,14 @@ class GstPlayer(GObject.GObject):
             descriptions.append(description)
 
         dialog.set_codec_names(descriptions)
-        dialog.connect('response', on_dialog_response)
+        dialog.connect('response', self._on_codec_dialog_response, weak=True)
         dialog.present()
+
+    def _on_codec_dialog_response(self, dialog, response_type):
+        if response_type == Gtk.ResponseType.ACCEPT:
+            self._start_plugin_installation(missing_plugin_messages, False)
+
+        dialog.destroy()
 
     def _handle_missing_plugins(self):
         if not self._missing_plugin_messages:

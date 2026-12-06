@@ -53,12 +53,14 @@ class PlaylistControls(Gtk.Box):
         self._binding_count = None
 
         self._delete_action = Gio.SimpleAction.new("playlist_delete", None)
-        self._delete_action.connect("activate", self._on_delete_action)
+        self._delete_action.connect(
+            "activate", self._on_delete_action, weak=True)
 
         self._play_action = Gio.SimpleAction.new("playlist_play", None)
 
         self._rename_action = Gio.SimpleAction.new("playlist_rename", None)
-        self._rename_action.connect("activate", self._enable_rename_playlist)
+        self._rename_action.connect(
+            "activate", self._enable_rename_playlist, weak=True)
 
     # FIXME: This is a workaround for not being able to pass the application
     # object via init when using Gtk.Builder.
@@ -181,5 +183,5 @@ class PlaylistControls(Gtk.Box):
             "title", self._name_label, "label",
             GObject.BindingFlags.SYNC_CREATE)
         self._count_id = self._playlist.connect(
-            "notify::count", self._on_songs_count_changed)
+            "notify::count", self._on_songs_count_changed, weak=True)
         self._on_songs_count_changed(None)

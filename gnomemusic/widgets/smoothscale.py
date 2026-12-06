@@ -26,11 +26,11 @@ class SmoothScale(Gtk.Scale):
         self._timeout = None
 
         ctrl = Gtk.GestureClick()
-        ctrl.connect("pressed", self._on_button_pressed)
-        ctrl.connect("released", self._on_button_released)
+        ctrl.connect("pressed", self._on_button_pressed, weak=True)
+        ctrl.connect("released", self._on_button_released, weak=True)
         self.add_controller(ctrl)
 
-        self.connect("change-value", self._on_smooth_scale_seek)
+        self.connect("change-value", self._on_smooth_scale_seek, weak=True)
 
     # FIXME: This is a workaround for not being able to pass the player
     # object via init when using Gtk.Builder.
@@ -56,8 +56,9 @@ class SmoothScale(Gtk.Scale):
 
         self._player = player
 
-        self._player.connect('notify::state', self._on_state_change)
-        self._player.connect('notify::duration', self._on_duration_changed)
+        self._player.connect('notify::state', self._on_state_change, weak=True)
+        self._player.connect(
+            'notify::duration', self._on_duration_changed, weak=True)
 
     def _on_state_change(
             self,

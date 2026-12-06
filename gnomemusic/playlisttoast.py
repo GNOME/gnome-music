@@ -58,7 +58,7 @@ class PlaylistToast(GObject.Object):
         application.props.window.install_action(
             "toast.undo", None, self._toast_undo_cb)
 
-        toast.connect("dismissed", self._on_dismissed)
+        toast.connect("dismissed", self._on_dismissed, weak=True)
         self._coregrilo.stage_playlist_deletion(self._playlist)
 
         application.props.window._toast_overlay.add_toast(toast)

@@ -95,8 +95,10 @@ class CoreGrilo(GObject.GObject):
         config.set_api_key(self._theaudiodb_api_key)
         self._registry.add_config(config)
 
-        self._registry.connect('source-added', self._on_source_added)
-        self._registry.connect('source-removed', self._on_source_removed)
+        self._registry.connect(
+            'source-added', self._on_source_added, weak=True)
+        self._registry.connect(
+            'source-removed', self._on_source_removed, weak=True)
 
         self._registry.load_all_plugins(False)
 
@@ -104,7 +106,8 @@ class CoreGrilo(GObject.GObject):
         if tracker_available_state != TrackerState.AVAILABLE:
             self._tsparql_wrapper.connect(
                 "notify::tracker-available",
-                self._on_tracker_available_changed)
+                self._on_tracker_available_changed,
+                weak=True)
         else:
             self._on_tracker_available_changed(None, None)
 

@@ -53,9 +53,12 @@ class WindowPlacement(GObject.GObject):
         self._restore_window_state()
 
         self._window_placement_update_timeout = 0
-        self._window.connect("notify::maximized", self._on_maximized)
-        self._window.connect("notify::default-height", self._on_size_change)
-        self._window.connect("notify::default-width", self._on_size_change)
+        self._window.connect(
+            "notify::maximized", self._on_maximized, weak=True)
+        self._window.connect(
+            "notify::default-height", self._on_size_change, weak=True)
+        self._window.connect(
+            "notify::default-width", self._on_size_change, weak=True)
 
     def _restore_window_state(self):
         size_setting = self._settings.get_value('window-size')

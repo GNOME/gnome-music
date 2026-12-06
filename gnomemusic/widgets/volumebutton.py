@@ -29,11 +29,11 @@ class VolumeButton(Gtk.Box):
             | GObject.BindingFlags.SYNC_CREATE)
 
         self._adjustment_id = self._adjustment.connect(
-            "value-changed", self._on_adjustment_changed)
+            "value-changed", self._on_adjustment_changed, weak=True)
         self._mute_id = self.connect(
-            "notify::mute", self._on_mute_changed)
+            "notify::mute", self._on_mute_changed, weak=True)
         self._volume_id = self.connect(
-            "notify::volume", self._on_volume_changed)
+            "notify::volume", self._on_volume_changed, weak=True)
 
     def _on_adjustment_changed(self, adjustment: Gtk.Adjustment) -> None:
         with GObject.signal_handler_block(self, self._volume_id):

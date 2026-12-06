@@ -32,18 +32,18 @@ class PreferencesDialog(Adw.PreferencesDialog):
 
         self._repeatmode_row.props.selected = self._settings.get_enum("repeat")
         self._repeatmode_row.connect(
-            "notify::selected", self._update_repeate_mode)
+            "notify::selected", self._update_repeat_mode, weak=True)
 
         self._replay_gain_row.props.selected = self._settings.get_enum(
             "replaygain")
         self._replay_gain_row.connect(
-            "notify::selected", self._update_replaygain)
+            "notify::selected", self._update_replaygain, weak=True)
 
         self._settings.bind(
             "inhibit-suspend", self._inhibit_suspend_row, "active",
             Gio.SettingsBindFlags.DEFAULT)
 
-    def _update_repeate_mode(
+    def _update_repeat_mode(
             self, row: Adw.ComboRow, value: GObject.ParamSpecInt) -> None:
         self._settings.set_enum("repeat", row.props.selected)
 

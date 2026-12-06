@@ -127,7 +127,7 @@ class SongWidget(Gtk.ListBoxRow):
             "state", self, "state",
             GObject.BindingFlags.SYNC_CREATE)
         self.props.coresong.connect(
-            "notify::validation", self._on_validation_changed)
+            "notify::validation", self._on_validation_changed, weak=True)
 
         self._drag_x = 0.
         self._drag_y = 0.

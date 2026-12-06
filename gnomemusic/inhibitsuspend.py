@@ -51,12 +51,14 @@ class InhibitSuspend(GObject.GObject):
         self._player = application.props.player
         self._inhibit_cookie = 0
 
-        self._player.connect('notify::state', self._on_player_state_changed)
+        self._player.connect(
+            'notify::state', self._on_player_state_changed, weak=True)
 
         self._settings = application.props.settings
         self._should_inhibit = self._settings.get_boolean('inhibit-suspend')
         self._settings.connect(
-            'changed::inhibit-suspend', self._on_inhibit_suspend_changed)
+            'changed::inhibit-suspend', self._on_inhibit_suspend_changed,
+            weak=True)
 
     def _inhibit_suspend(self):
         if (self._inhibit_cookie == 0

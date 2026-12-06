@@ -190,7 +190,7 @@ class Application(Adw.Application):
 
         for action, callback, accel in action_entries:
             simple_action = Gio.SimpleAction.new(action, None)
-            simple_action.connect('activate', callback)
+            simple_action.connect('activate', callback, weak=True)
             self.add_action(simple_action)
             if accel:
                 self.set_accels_for_action(*accel)
