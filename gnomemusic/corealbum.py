@@ -45,6 +45,7 @@ class CoreAlbum(GObject.GObject):
         self._coregrilo = application.props.coregrilo
         self._model = None
         self._thumbnail = None
+        self._album_art: AlbumArt | None = None
 
         self.update(cursor_dict)
 
@@ -120,7 +121,7 @@ class CoreAlbum(GObject.GObject):
         """
         if self._thumbnail is None:
             self._thumbnail = "generic"
-            AlbumArt(self._application, self)
+            self._album_art = AlbumArt(self._application, self)
 
         return self._thumbnail
 

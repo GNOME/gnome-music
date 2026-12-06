@@ -63,6 +63,12 @@ class EmbeddedArt(GObject.GObject):
         self._artist = None
         self._coreobject = None
         self._file = None
+        self._discoverer: GstPbutils.Discoverer | None = None
+
+    def _do_dispose(self):
+        if discoverer := self._discoverer:
+            self._discoverer = None
+            GLib.idle_add(lambda: discoverer.stop())
 
     def query(self, coreobject, title):
         """Start the local query
@@ -90,7 +96,7 @@ class EmbeddedArt(GObject.GObject):
             self._lookup_cover_in_directory()
             return
 
-        discoverer.connect("discovered", self._discovered)
+        discoverer.connect("discovered", self._discovered, weak=True)
         discoverer.start()
 
         success, file = MediaArt.get_file(self._artist, self._album, "album")

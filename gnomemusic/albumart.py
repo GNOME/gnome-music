@@ -57,6 +57,7 @@ class AlbumArt(GObject.GObject):
         self._coregrilo: CoreGrilo = application.props.coregrilo
         self._album: str = self._corealbum.props.title
         self._artist: str = self._corealbum.props.artist
+        self._embedded: EmbeddedArt | None = None
 
         create_idle_task(self._in_cache())
 
@@ -85,8 +86,8 @@ class AlbumArt(GObject.GObject):
         if result:
             self._corealbum.props.thumbnail = thumb_file.get_uri()
         else:
-            embedded = EmbeddedArt()
-            embedded.connect(
+            self._embedded = EmbeddedArt()
+            self._embedded.connect(
                 "art-found", self._on_embedded_art_found, weak=True)
             await self._limiter.wait()
-            embedded.query(self._corealbum, self._album)
+            self._embedded.query(self._corealbum, self._album)
