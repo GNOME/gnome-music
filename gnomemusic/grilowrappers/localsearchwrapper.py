@@ -267,8 +267,8 @@ class LocalSearchWrapper(GObject.Object):
             self, notifier: Tsparql.Notifier, service: str, graph: str,
             events: set[Tsparql.NotifierEvent]) -> None:
         for event in events:
-            urn = event.get_urn()
-            if urn.startswith("urn:fileid:"):
+            if ((urn := event.get_urn())
+                    and urn.startswith("urn:fileid:")):
                 asyncio.create_task(self._fileid_event(event))
 
     async def _update_album(self, coresong: CoreSong) -> None:
