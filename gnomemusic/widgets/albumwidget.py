@@ -256,7 +256,7 @@ class AlbumWidget(Adw.Bin):
         if year < 0:
             label = mins_text
         else:
-            label = f"{Music.format_year(year)}, {mins_text}"
+            label = f"{Music.format_year(year)} • {mins_text}"
 
         self._released_label.props.label = label
 
