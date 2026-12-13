@@ -3,6 +3,7 @@
 
 #include <unicode/gregocal.h>
 #include <unicode/measfmt.h>
+#include <unicode/numberformatter.h>
 #include <unicode/smpdtfmt.h>
 #include <unicode/tmutamt.h>
 #include <vector>
@@ -235,4 +236,52 @@ music_format_year (int64_t year, GError **error)
         }
 
     return to_c_string (output);
+}
+
+/**
+ * music_format_unitless_number:
+ * @number: Number
+ * @error: #GError for error reporting, or %NULL to ignore.
+ *
+ * Formats a unitless @number according to the current locale.
+ * Examples are track numbers or counts.
+ *
+ * Returns: (transfer full): the formatted number
+ */
+gchar *
+music_format_unitless_number (int64_t number, GError **error)
+{
+    g_return_val_if_fail (error == nullptr || *error == nullptr, nullptr);
+
+    auto errorCode = U_ZERO_ERROR;
+    auto const locale = icu::Locale::getDefault ();
+
+    auto formatter = icu::number::NumberFormatter::forSkeleton ("", errorCode);
+    if (U_FAILURE (errorCode))
+        {
+            g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                         "Failed to create number formatter: %s",
+                         u_errorName (errorCode));
+            return nullptr;
+        }
+
+    auto const formatted = formatter.locale (locale).formatInt (number, errorCode);
+    if (U_FAILURE (errorCode))
+        {
+            g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                         "Failed to format number: %s",
+                         u_errorName (errorCode));
+            return nullptr;
+        }
+
+    auto const string = formatted.toString (errorCode);
+    if (U_FAILURE (errorCode))
+        {
+            g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                         "Failed to format number: %s",
+                         u_errorName (errorCode));
+            return nullptr;
+        }
+
+    return to_c_string (string);
 }

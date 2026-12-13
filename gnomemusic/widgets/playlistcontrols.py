@@ -24,7 +24,7 @@
 
 import gettext
 
-from gi.repository import Gdk, GObject, Gio, Gtk
+from gi.repository import Gdk, GObject, Gio, Gtk, Music
 
 from gnomemusic.grilowrappers.playlist import Playlist
 from gnomemusic.playlisttoast import PlaylistToast
@@ -127,7 +127,7 @@ class PlaylistControls(Gtk.Box):
     def _on_songs_count_changed(self, klass, data=None):
         self._songs_count_label.props.label = gettext.ngettext(
             "{} Song", "{} Songs", self.props.playlist.count).format(
-                self.props.playlist.count)
+                Music.format_unitless_number(self.props.playlist.count))
 
         empty_pl = (self.props.playlist.props.count == 0)
         self._play_button.props.sensitive = not empty_pl

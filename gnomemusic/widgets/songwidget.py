@@ -88,7 +88,8 @@ class SongWidget(Gtk.ListBoxRow):
 
         self.props.coresong.bind_property(
             "track-number", self, "song-number",
-            GObject.BindingFlags.SYNC_CREATE)
+            GObject.BindingFlags.SYNC_CREATE,
+            transform_to=_transform_track_number)
 
         self._title_label.set_max_width_chars(50)
         self.props.coresong.bind_property(
@@ -261,3 +262,7 @@ class SongWidget(Gtk.ListBoxRow):
         """
         self._menu_button.props.popover = menu
         self._menu_button.props.visible = (menu is not None)
+
+
+def _transform_track_number(binding: GObject.Binding, value: int) -> str:
+    return Music.format_unitless_number(value)

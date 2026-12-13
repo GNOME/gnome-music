@@ -192,7 +192,8 @@ class AlbumWidget(Adw.Bin):
         header_label = (
             row.props.disc_title
             if row.props.disc_title is not None
-            else _(f"Disc {row.props.disc_nr}"))
+            else _("Disc {}")).format(
+                Music.format_unitless_number(row.props.disc_nr))
         header = Gtk.Label(label=header_label)
         header.props.xalign = 0.0
         header.props.halign = Gtk.Align.FILL
