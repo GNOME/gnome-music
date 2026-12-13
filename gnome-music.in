@@ -40,6 +40,12 @@ if _LOCAL:
 
 import gi
 
+gi.require_version('GIRepository', '3.0')
+from gi.repository import GIRepository
+gi_repo = GIRepository.Repository.dup_default()
+gi_repo.prepend_search_path(os.path.join('@pkglibdir@', 'girepository-1.0'))
+gi_repo.prepend_library_path('@pkglibdir@')
+
 gi.require_version("Adw", "1")
 gi.require_version('Gtk', '4.0')
 gi.require_version('Gst', '1.0')

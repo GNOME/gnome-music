@@ -59,3 +59,9 @@ potfile:
   image: registry.fedoraproject.org/fedora:latest
   script:
     - build-aux/check-potfiles.sh
+
+format:
+  stage: check
+  image: quay.io/gnome_infrastructure/gnome-build-meta:gnomeos-devel-nightly
+  script:
+    - build-aux/fmt.sh --check

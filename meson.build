@@ -1,6 +1,13 @@
 project('gnome-music',
+    ['c', 'cpp'],
     version: '52.alpha',
-    meson_version: '>= 0.59.0'
+    meson_version: '>= 0.59.0',
+    default_options: [
+        'c_std=c23',
+        'cpp_std=c++23',
+        'warning_level=2',
+        'werror=false',
+    ],
 )
 
 # Importing modules
@@ -80,6 +87,7 @@ endif
 
 subdir('data')
 subdir('help')
+subdir('libgnomemusic')
 subdir('po')
 
 install_subdir(
@@ -92,6 +100,7 @@ bin_config = configuration_data()
 bin_config.set('application_id', APPLICATION_ID)
 bin_config.set('rdnn_name', PROJECT_RDNN_NAME)
 bin_config.set('pkgdatadir', PKGDATA_DIR)
+bin_config.set('pkglibdir', PKGLIB_DIR)
 bin_config.set('localedir', join_paths(get_option('prefix'), get_option('datadir'), 'locale'))
 bin_config.set('pythondir', PYTHON_DIR)
 bin_config.set('schemasdir', PKGDATA_DIR)
@@ -111,6 +120,7 @@ local_config = configuration_data()
 local_config.set('application_id', APPLICATION_ID)
 local_config.set('rdnn_name', PROJECT_RDNN_NAME)
 local_config.set('pkgdatadir', join_paths(meson.current_build_dir(), 'data'))
+local_config.set('pkglibdir', join_paths(meson.current_build_dir(), 'libgnomemusic'))
 local_config.set('localedir', join_paths(get_option('prefix'), get_option('datadir'), 'locale'))
 local_config.set('pythondir', meson.current_source_dir())
 local_config.set('schemasdir', join_paths(meson.current_build_dir(), 'data'))
