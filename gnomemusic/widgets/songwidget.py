@@ -25,9 +25,8 @@
 from enum import IntEnum
 from typing import Optional
 
-from gi.repository import Gdk, GObject, Gtk
+from gi.repository import Gdk, GObject, Gtk, Music
 
-from gnomemusic import utils
 from gnomemusic.coresong import CoreSong
 from gnomemusic.utils import SongStateIcon
 from gnomemusic.widgets.startoggle import StarToggle  # noqa: F401
@@ -99,7 +98,7 @@ class SongWidget(Gtk.ListBoxRow):
             "title", self._title_label, "tooltip-text",
             GObject.BindingFlags.SYNC_CREATE)
 
-        time = utils.seconds_to_string(self.props.coresong.props.duration)
+        time = Music.format_duration(self.props.coresong.props.duration)
         self._duration_label.props.label = time
 
         if show_artist_and_album is True:

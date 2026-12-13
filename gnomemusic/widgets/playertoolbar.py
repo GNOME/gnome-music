@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later WITH GStreamer-exception-2008
 
 from gettext import gettext as _
-from gi.repository import GObject, Gtk
+from gi.repository import GObject, Gtk, Music
 
 from gnomemusic.coverpaintable import CoverPaintable
 from gnomemusic.gstplayer import Playback
@@ -13,7 +13,6 @@ from gnomemusic.widgets.repeatmodebutton import RepeatModeButton  # noqa: F401
 from gnomemusic.widgets.smoothscale import SmoothScale  # noqa: F401
 from gnomemusic.widgets.twolinetip import TwoLineTip
 from gnomemusic.widgets.volumebutton import VolumeButton  # noqa: F401
-import gnomemusic.utils as utils
 
 
 @Gtk.Template(resource_path='/org/gnome/Music/ui/widgets/PlayerToolbar.ui')
@@ -94,7 +93,7 @@ class PlayerToolbar(Gtk.ActionBar):
     @Gtk.Template.Callback()
     def _on_progress_value_changed(self, progress_scale):
         seconds = int(progress_scale.get_value() / 60)
-        self._progress_time_label.set_label(utils.seconds_to_string(seconds))
+        self._progress_time_label.set_label(Music.format_duration(seconds))
 
     @Gtk.Template.Callback()
     def _on_prev_button_clicked(self, button):
@@ -138,7 +137,7 @@ class PlayerToolbar(Gtk.ActionBar):
         :param Player player: The main player object
         """
         coresong = player.props.current_song
-        self._duration_label.props.label = utils.seconds_to_string(
+        self._duration_label.props.label = Music.format_duration(
             coresong.props.duration)
         self._progress_time_label.props.label = "0:00"
 

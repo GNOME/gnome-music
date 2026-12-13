@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: GPL-3.0-or-later WITH GStreamer-exception-2008
+// SPDX-FileCopyrightText: The GNOME Music developers
+
+#include <unicode/measfmt.h>
+#include <unicode/tmutamt.h>
+#include <vector>
+
+#include "gnomemusic-formatting.h"
+
+static gchar *
+to_c_string (const icu::UnicodeString &unicode_string)
+{
+    auto const bytes = reinterpret_cast<const guint16 *> (unicode_string.getBuffer ());
+    return g_utf16_to_utf8 (bytes, unicode_string.length (),
+                            nullptr, nullptr, nullptr);
+}
+
+/**
+ * music_format_duration:
+ * @total_seconds: duration in seconds
+ * @error: #GError for error reporting, or %NULL to ignore.
+ *
+ * Formats @total_seconds "digital"-style according to the current
+ * locale. For example, 123 seconds would be formatted as "2:03" in many
+ * locales.
+ *
+ * Returns: (transfer full): the formatted duration
+ */
+gchar *
+music_format_duration (int64_t total_seconds, GError **error)
+{
+    g_return_val_if_fail (error == nullptr || *error == nullptr, nullptr);
+
+    const int64_t SECONDS_PER_MINUTE = 60;
+    const int64_t MINUTES_PER_HOUR = 60;
+
+    if (total_seconds < 0)
+        return music_format_duration (0, error);
+
+    auto const locale = icu::Locale::getDefault ();
+    auto errorCode = U_ZERO_ERROR;
+    auto const format = icu::MeasureFormat{ locale, UMEASFMT_WIDTH_NUMERIC, errorCode };
+
+    if (U_FAILURE (errorCode))
+        {
+            g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                         "Failed to create a Unicode number formatter: %s",
+                         u_errorName (errorCode));
+            return nullptr;
+        }
+
+    auto minutes = total_seconds / SECONDS_PER_MINUTE;
+    auto const seconds = total_seconds % SECONDS_PER_MINUTE;
+    auto const hours = minutes / MINUTES_PER_HOUR;
+    minutes = minutes % MINUTES_PER_HOUR;
+
+    auto const seconds_value = icu::Formattable{ seconds };
+    auto seconds_amount = icu::TimeUnitAmount{ seconds_value, icu::TimeUnit::UTIMEUNIT_SECOND, errorCode };
+    if (U_FAILURE (errorCode))
+        {
+            g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                         "Failed to create a Unicode measure: %s",
+                         u_errorName (errorCode));
+            return nullptr;
+        }
+
+    auto const minutes_value = icu::Formattable{ minutes };
+    auto const minutes_amount = icu::TimeUnitAmount{ minutes_value, icu::TimeUnit::UTIMEUNIT_MINUTE, errorCode };
+    if (U_FAILURE (errorCode))
+        {
+            g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                         "Failed to create a Unicode measure: %s",
+                         u_errorName (errorCode));
+            return nullptr;
+        }
+
+    std::vector<icu::Measure> measures = { std::move (minutes_amount),
+                                           std::move (seconds_amount) };
+
+    if (hours >= 1)
+        {
+            auto const hours_value = icu::Formattable{ hours };
+            auto hours_amount = icu::TimeUnitAmount{ hours_value, icu::TimeUnit::UTIMEUNIT_HOUR, errorCode };
+            if (U_FAILURE (errorCode))
+                {
+                    g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                                 "Failed to create a Unicode measure: %s",
+                                 u_errorName (errorCode));
+                    return nullptr;
+                }
+
+            measures.insert (measures.begin (), std::move (hours_amount));
+        }
+
+    auto output = icu::UnicodeString{};
+    auto fieldPosition = icu::FieldPosition{ icu::FieldPosition::DONT_CARE };
+    format.formatMeasures (measures.data (), measures.size (), output,
+                           fieldPosition, errorCode);
+    if (U_FAILURE (errorCode))
+        {
+            g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                         "Failed to format duration: %s",
+                         u_errorName (errorCode));
+            return nullptr;
+        }
+
+    return to_c_string (output);
+}

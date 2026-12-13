@@ -74,6 +74,8 @@ dependency('grilo-0.3', version: '>= 0.3.13', fallback: ['grilo', 'libgrl_dep'])
 dependency('grilo-plugins-0.3', version: '>= 0.3.12', fallback: ['grilo-plugins', 'grilo_plugins_dep'])
 dependency('glycin-2', version: '>= 2.0.0')
 dependency('glycin-gtk4-2', version: '>= 2.0.0')
+icu_uc = dependency('icu-uc')
+icu_i18n_dep = dependency('icu-i18n')
 
 script = '''
 import gi

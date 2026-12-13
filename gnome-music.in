@@ -51,6 +51,7 @@ gi.require_version('Gtk', '4.0')
 gi.require_version('Gst', '1.0')
 gi.require_version('Gly', '2')
 gi.require_version('GlyGtk4', '2')
+gi.require_version('Music', '1.0')
 from gi.repository import Adw, Gio, Gtk, Gst
 
 Gst.init(None)

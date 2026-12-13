@@ -69,8 +69,16 @@ add_project_arguments(
     language: 'c',
 )
 
-libgnomemusic_deps = []
-libgnomemusic_sources = []
+libgnomemusic_deps = [
+    glib_dep,
+    icu_i18n_dep,
+    icu_uc,
+]
+libgnomemusic_sources = [
+    'gnomemusic-formatting.c',
+    'gnomemusic-formatting.cpp',
+    'gnomemusic-formatting.h',
+]
 
 libgnomemusic = shared_library(
     'gnome-music-1.0',
@@ -89,7 +97,7 @@ libgnomemusic_gir = gnome.generate_gir(
     namespace: 'Music',
     symbol_prefix: 'music',
     identifier_prefix: 'Music',
-    includes: [],
+    includes: ['GLib-2.0'],
     install: true,
     install_dir_gir: join_paths(PKGDATA_DIR, 'gir-1.0'),
     install_dir_typelib: join_paths(PKGLIB_DIR, 'girepository-1.0'),
