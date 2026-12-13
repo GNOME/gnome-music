@@ -29,7 +29,7 @@ class CoreAlbum(GObject.GObject):
     id = GObject.Property(type=str)
     title = GObject.Property(type=str)
     url = GObject.Property(type=str)
-    year = GObject.Property(type=str, default=None)
+    year = GObject.Property(type=int, default=None)
 
     def __init__(
             self, application: Application,
@@ -59,7 +59,9 @@ class CoreAlbum(GObject.GObject):
         self.props.id = cursor_dict.get("id")
         self.props.title = utils.get_title_from_cursor_dict(cursor_dict)
         self.props.url = cursor_dict.get("url")
-        self.props.year = cursor_dict.get("publicationDate")
+        publication_date = cursor_dict.get("publicationDate")
+        self.props.year = (
+            int(publication_date) if publication_date is not None else -1)
 
     def remove_song_from_album(self, disc_nr: int, song_id: str) -> None:
         """Removes given song on given album disc

@@ -26,7 +26,7 @@ from gettext import gettext as _, ngettext
 from typing import Optional, Union
 import typing
 
-from gi.repository import Adw, Gio, GLib, GObject, Gtk
+from gi.repository import Adw, Gio, GLib, GObject, Gtk, Music
 
 from gnomemusic.corealbum import CoreAlbum
 from gnomemusic.coverpaintable import CoverPaintable
@@ -253,10 +253,10 @@ class AlbumWidget(Adw.Bin):
         mins_text = ngettext("{} minute", "{} minutes", mins).format(mins)
         year = self._corealbum.props.year
 
-        if year is None:
+        if year < 0:
             label = mins_text
         else:
-            label = f"{year}, {mins_text}"
+            label = f"{Music.format_year(year)}, {mins_text}"
 
         self._released_label.props.label = label
 

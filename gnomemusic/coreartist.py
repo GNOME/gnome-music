@@ -51,7 +51,7 @@ class CoreArtist(GObject.GObject):
         albums_model_filter.set_filter(Gtk.AnyFilter())
 
         albums_sort_exp = Gtk.PropertyExpression.new(CoreAlbum, None, "year")
-        albums_sorter = Gtk.StringSorter.new(albums_sort_exp)
+        albums_sorter = Gtk.NumericSorter.new(albums_sort_exp)
         albums_model_sort = Gtk.SortListModel.new(
             albums_model_filter, albums_sorter)
 

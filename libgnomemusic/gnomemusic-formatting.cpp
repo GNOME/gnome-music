@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later WITH GStreamer-exception-2008
 // SPDX-FileCopyrightText: The GNOME Music developers
 
+#include <unicode/gregocal.h>
 #include <unicode/measfmt.h>
+#include <unicode/smpdtfmt.h>
 #include <unicode/tmutamt.h>
 #include <vector>
 
@@ -100,6 +102,63 @@ music_format_duration (int64_t total_seconds, GError **error)
         {
             g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
                          "Failed to format duration: %s",
+                         u_errorName (errorCode));
+            return nullptr;
+        }
+
+    return to_c_string (output);
+}
+
+/**
+ * music_format_year:
+ * @year: Gregorian calendar year
+ * @error: #GError for error reporting, or %NULL to ignore.
+ *
+ * Formats @year according to the current locale.
+ *
+ * Returns: (transfer full): the formatted year
+ */
+gchar *
+music_format_year (int64_t year, GError **error)
+{
+    g_return_val_if_fail (error == nullptr || *error == nullptr, nullptr);
+
+    auto errorCode = U_ZERO_ERROR;
+    auto const locale = icu::Locale::getDefault ();
+
+    auto cal = std::unique_ptr<icu::Calendar> (
+        icu::GregorianCalendar::createInstance (locale, errorCode));
+    if (U_FAILURE (errorCode))
+        {
+            g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                         "Failed to create Gregorian calendar: %s",
+                         u_errorName (errorCode));
+            return nullptr;
+        }
+
+    cal->clear ();
+    cal->set (UCAL_MONTH, UCAL_JANUARY);
+    cal->set (UCAL_DATE, 1);
+    cal->set (UCAL_YEAR, year);
+
+    // Converting just a year to a different calendar doesn't make any sense
+    // so we force the use of the Gregorian calendar by passing the locale here.
+    auto format = std::unique_ptr<icu::DateFormat> (
+        icu::DateFormat::createInstanceForSkeleton (cal->clone (), "yyyy", locale, errorCode));
+    if (U_FAILURE (errorCode))
+        {
+            g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                         "Failed to create date format: %s",
+                         u_errorName (errorCode));
+            return nullptr;
+        }
+
+    auto output = icu::UnicodeString{};
+    format->format (*cal, output, nullptr, errorCode);
+    if (U_FAILURE (errorCode))
+        {
+            g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                         "Failed to format year: %s",
                          u_errorName (errorCode));
             return nullptr;
         }
