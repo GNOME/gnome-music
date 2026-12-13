@@ -22,7 +22,7 @@
 # code, but you are not obligated to do so.  If you do not wish to do so,
 # delete this exception statement from your version.
 
-from gettext import gettext as _, ngettext
+from gettext import gettext as _
 from typing import Optional, Union
 import typing
 
@@ -249,8 +249,7 @@ class AlbumWidget(Adw.Bin):
         if not self._corealbum:
             return
 
-        mins = (self._corealbum.props.duration // 60) + 1
-        mins_text = ngettext("{} minute", "{} minutes", mins).format(mins)
+        mins_text = Music.format_album_duration(self._corealbum.props.duration)
         year = self._corealbum.props.year
 
         if year < 0:

@@ -20,6 +20,8 @@ GQuark music_formatting_error_quark (void);
 
 gchar *music_format_duration (int64_t total_seconds, GError **error);
 
+gchar *music_format_album_duration (int64_t total_seconds, GError **error);
+
 gchar *music_format_year (int64_t year, GError **error);
 
 G_END_DECLS

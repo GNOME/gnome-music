@@ -17,6 +17,9 @@ to_c_string (const icu::UnicodeString &unicode_string)
                             nullptr, nullptr, nullptr);
 }
 
+const int64_t SECONDS_PER_MINUTE = 60;
+const int64_t MINUTES_PER_HOUR = 60;
+
 /**
  * music_format_duration:
  * @total_seconds: duration in seconds
@@ -32,9 +35,6 @@ gchar *
 music_format_duration (int64_t total_seconds, GError **error)
 {
     g_return_val_if_fail (error == nullptr || *error == nullptr, nullptr);
-
-    const int64_t SECONDS_PER_MINUTE = 60;
-    const int64_t MINUTES_PER_HOUR = 60;
 
     if (total_seconds < 0)
         return music_format_duration (0, error);
@@ -97,6 +97,77 @@ music_format_duration (int64_t total_seconds, GError **error)
     auto output = icu::UnicodeString{};
     auto fieldPosition = icu::FieldPosition{ icu::FieldPosition::DONT_CARE };
     format.formatMeasures (measures.data (), measures.size (), output,
+                           fieldPosition, errorCode);
+    if (U_FAILURE (errorCode))
+        {
+            g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                         "Failed to format duration: %s",
+                         u_errorName (errorCode));
+            return nullptr;
+        }
+
+    return to_c_string (output);
+}
+
+/**
+ * music_format_album_duration:
+ * @total_seconds: duration in seconds
+ * @error: #GError for error reporting, or %NULL to ignore.
+ *
+ * Formats @total_seconds using spelled-out units according to the current locale.
+ * Example: `14 minutes`
+ *
+ * Returns: (transfer full): the formatted duration
+ */
+gchar *
+music_format_album_duration (int64_t total_seconds, GError **error)
+{
+    g_return_val_if_fail (error == nullptr || *error == nullptr, nullptr);
+
+    auto const locale = icu::Locale::getDefault ();
+    auto errorCode = U_ZERO_ERROR;
+    auto const format = icu::MeasureFormat{ locale, UMEASFMT_WIDTH_WIDE, errorCode };
+
+    if (U_FAILURE (errorCode))
+        {
+            g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                         "Failed to create a Unicode number formatter: %s",
+                         u_errorName (errorCode));
+            return nullptr;
+        }
+
+    std::unique_ptr<icu::Measure> measure = nullptr;
+
+    if (total_seconds < SECONDS_PER_MINUTE)
+        {
+            auto const seconds_value = icu::Formattable{ total_seconds };
+            measure = std::make_unique<icu::Measure> (
+                icu::TimeUnitAmount{ seconds_value, icu::TimeUnit::UTIMEUNIT_SECOND, errorCode });
+            if (U_FAILURE (errorCode))
+                {
+                    g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                                 "Failed to create a Unicode measure: %s",
+                                 u_errorName (errorCode));
+                    return nullptr;
+                }
+        }
+    else
+        {
+            auto const minutes_value = icu::Formattable{ total_seconds / SECONDS_PER_MINUTE };
+            measure = std::make_unique<icu::Measure> (
+                icu::TimeUnitAmount{ minutes_value, icu::TimeUnit::UTIMEUNIT_MINUTE, errorCode });
+            if (U_FAILURE (errorCode))
+                {
+                    g_set_error (error, MUSIC_FORMATTING_ERROR, MUSIC_FORMATTING_ERROR_OTHER,
+                                 "Failed to create a Unicode measure: %s",
+                                 u_errorName (errorCode));
+                    return nullptr;
+                }
+        }
+
+    auto output = icu::UnicodeString{};
+    auto fieldPosition = icu::FieldPosition{ icu::FieldPosition::DONT_CARE };
+    format.formatMeasures (measure.get (), 1, output,
                            fieldPosition, errorCode);
     if (U_FAILURE (errorCode))
         {
