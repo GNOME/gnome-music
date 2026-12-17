@@ -86,7 +86,7 @@ msgid ""
 "(repeat current song), “all” (repeat playlist, no shuffle), “shuffle” "
 "(shuffle playlist, presumes repeat all)."
 msgstr ""
-"Стойносттa определя дали да се повтарят или да се възпроизвеждат разбъркано "
+"Стойността определя дали да се повтарят или да се възпроизвеждат разбъркано "
 "нещата от колекцията. Позволени стойности са: „none“ (без повтаряне или "
 "разбъркване), „song“ (повтаряне на текущата песен), „all“ (повтаряне без "
 "разбъркване на списък за изпълнение) и „shuffle“ (повтаряне на списък за "
@@ -467,7 +467,7 @@ msgstr "Любими песни"
 #. or artists views.
 #: gnomemusic/grilowrappers/smartplaylist.py:389
 msgid "Insufficiently Tagged"
-msgstr "Недостатъчно етикирани"
+msgstr "Недостатъчно етикетирани"
 
 #. TRANSLATORS: this is a playlist name
 #: gnomemusic/grilowrappers/smartplaylist.py:450
