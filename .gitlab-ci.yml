@@ -59,3 +59,13 @@ potfile:
   image: registry.fedoraproject.org/fedora:latest
   script:
     - build-aux/check-potfiles.sh
+
+blueprint-format:
+  stage: check
+  image: registry.fedoraproject.org/fedora:latest
+  before_script:
+    - dnf install -y blueprint-compiler
+    - shopt -s globstar
+  script:
+    - blueprint-compiler format **/*.blp
+
