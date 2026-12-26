@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: gnome-music master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-music/issues\n"
 "POT-Creation-Date: 2026-11-22 11:54+0000\n"
-"PO-Revision-Date: 2026-03-31 00:28+0200\n"
+"PO-Revision-Date: 2026-12-26 16:56+0100\n"
 "Last-Translator: Jose Riha <jose1711@gmail.com>\n"
 "Language-Team: Slovak <gnome-sk-list@gnome.org>\n"
 "Language: sk\n"
@@ -119,11 +119,11 @@ msgstr "Albumy"
 
 #: data/ui/AlbumWidget.blp:47 data/ui/AlbumWidget.blp:56
 msgid "Go to album page"
-msgstr "Prejsť na stránku albumu"
+msgstr "Prejde na stránku albumu"
 
 #: data/ui/AlbumWidget.blp:79 data/ui/AlbumWidget.blp:87
 msgid "Go to artist page"
-msgstr "Prejsť na stránku interpreta"
+msgstr "Prejde na stránku interpreta"
 
 # tooltip
 #: data/ui/AlbumWidget.blp:123 data/ui/PlayerToolbar.blp:83
@@ -537,12 +537,12 @@ msgstr "Zoznamy skladieb"
 
 #: gnomemusic/views/searchview.py:214
 msgid "No Search Started"
-msgstr "Vyhľadávanie sa nezačalo"
+msgstr "Vyhľadávanie nebolo zahájené"
 
 #: gnomemusic/views/searchview.py:216
 msgid "Use the searchbar to start searching for albums, artists or songs"
 msgstr ""
-"Pomocou vyhľadávacieho poľa začnite hľadať albumy, interpretov alebo skladby"
+"Pomocou vyhľadávacieho pola začnite hľadať albumy, interpretov alebo skladby"
 
 #: gnomemusic/views/searchview.py:220
 msgid "No Results Found"
@@ -618,19 +618,19 @@ msgstr "Skúste vyhľadať niečo iné"
 
 #: gnomemusic/widgets/statusnavigationpage.py:119
 msgid "GNOME Music could not connect to Tracker."
-msgstr "Aplikácii Hudba prostredia GNOME sa nepodarilo pripojiť k službe Tracker."
+msgstr "Aplikácii Hudba prostredia GNOME sa nepodarilo pripojiť k sledovaču."
 
 #: gnomemusic/widgets/statusnavigationpage.py:121
 msgid "Your music files cannot be indexed without Tracker running."
-msgstr "Vaše hudobné súbory nemôžu byť indexované bez spustenej služby Tracker."
+msgstr "Vaše hudobné súbory nemôžu byť indexované bez spusteného sledovača."
 
 #: gnomemusic/widgets/statusnavigationpage.py:127
 msgid "Your system Tracker version seems outdated."
-msgstr "Zdá sa, že verzia služby Tracker vo vašom systéme je zastaralá."
+msgstr "Zdá sa, že verzia vášho systémového sledovača je zastaralá."
 
 #: gnomemusic/widgets/statusnavigationpage.py:129
 msgid "Music needs Tracker version 3.0.0 or higher."
-msgstr "Aplikácia Hudba vyžaduje verziu služby Tracker 3.0.0 alebo vyššiu."
+msgstr "Aplikácia Hudba vyžaduje verziu sledovača 3.0.0 alebo vyššiu."
 
 #~ msgctxt "shortcut window"
 #~ msgid "Shortcuts"
