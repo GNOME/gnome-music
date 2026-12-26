@@ -2,25 +2,23 @@
 # Copyright (C) 2026 gnome-music's COPYRIGHT HOLDER
 # This file is distributed under the same license as the gnome-music package.
 # Nicat Xalid <nicat.m@pm.me>, 2026.
+# Ramal Rahimov <jhonaluman@gmail.com>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-music master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-music/issues\n"
-"POT-Creation-Date: 2026-10-31 12:14+0000\n"
-"PO-Revision-Date: 2026-11-02 00:22+0400\n"
-"Last-Translator: \n"
-"Language-Team: Azerbaijani <Azerbaijani>\n"
+"POT-Creation-Date: 2026-12-15 16:48+0000\n"
+"PO-Revision-Date: 2026-12-26 04:15+0300\n"
+"Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
+"Language-Team: Azerbaijan Linux Community <https://azelinux.com>\n"
 "Language: az\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.10\n"
 
-#: data/org.gnome.Music.desktop.in.in:2
-#: data/org.gnome.Music.metainfo.xml.in.in:9 data/ui/StatusNavigationPage.blp:5
-#: gnomemusic/about.py:143 gnomemusic/application.py:43 gnomemusic/window.py:48
+#: data/org.gnome.Music.desktop.in.in:2 data/org.gnome.Music.metainfo.xml.in.in:9 data/ui/widgets/StatusNavigationPage.blp:5 gnomemusic/application.py:41 gnomemusic/window.py:43
 msgid "Music"
 msgstr "Musiqi"
 
@@ -28,29 +26,26 @@ msgstr "Musiqi"
 msgid "Music Player"
 msgstr "Musiqi oxuducusu"
 
-#: data/org.gnome.Music.desktop.in.in:4
-#: data/org.gnome.Music.metainfo.xml.in.in:10
+#: data/org.gnome.Music.desktop.in.in:4 data/org.gnome.Music.metainfo.xml.in.in:10
 msgid "Play and organize your music collection"
-msgstr ""
+msgstr "Musiqi kolleksiyanızı oxudun və nizamlayın"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Music.desktop.in.in:12
 msgid "Music;Player;"
 msgstr "Musiqi;Oxuducu;"
 
-#: data/org.gnome.Music.metainfo.xml.in.in:7 gnomemusic/about.py:145
+#: data/org.gnome.Music.metainfo.xml.in.in:7
 msgid "The GNOME Project"
 msgstr "GNOME Layihəsi"
 
 #: data/org.gnome.Music.metainfo.xml.in.in:12
 msgid "An easy and pleasant way to play your music."
-msgstr ""
+msgstr "Musiqinizi oxutmağın asan və xoş yolu."
 
 #: data/org.gnome.Music.metainfo.xml.in.in:15
-msgid ""
-"Find tracks in your local collection, use automatically generated playlists "
-"or curate a fresh one."
-msgstr ""
+msgid "Find tracks in your local collection, use automatically generated playlists or curate a fresh one."
+msgstr "Yerli kolleksiyanızda treklər tapın, avtomatik yaradılmış oxutma siyahılarından istifadə edin və ya yenisini tərtib edin."
 
 #: data/org.gnome.Music.gschema.xml:17
 msgid "Window size"
@@ -58,7 +53,7 @@ msgstr "Pəncərə ölçüsü"
 
 #: data/org.gnome.Music.gschema.xml:18
 msgid "Window size (width and height)."
-msgstr "Pəncərə ölçüsü (hündürlük və en)."
+msgstr "Pəncərə ölçüsü (en və hündürlük)."
 
 #: data/org.gnome.Music.gschema.xml:22
 msgid "Window maximized"
@@ -70,216 +65,45 @@ msgstr "Pəncərənin böyüdülmüş vəziyyəti."
 
 #: data/org.gnome.Music.gschema.xml:27
 msgid "Playback repeat mode"
-msgstr ""
+msgstr "Oxutma təkrarı rejimi"
 
 #. Translators: Don't translate allowed values, just the description in the brackets
 #: data/org.gnome.Music.gschema.xml:29
-msgid ""
-"Value identifies whether to repeat or randomize playback through the "
-"collection. Allowed values are: “none” (repeat and shuffle are off), “song” "
-"(repeat current song), “all” (repeat playlist, no shuffle), “shuffle” "
-"(shuffle playlist, presumes repeat all)."
-msgstr ""
+msgid "Value identifies whether to repeat or randomize playback through the collection. Allowed values are: “none” (repeat and shuffle are off), “song” (repeat current song), “all” (repeat playlist, no shuffle), “shuffle” (shuffle playlist, presumes repeat all)."
+msgstr "Bu dəyər kolleksiyanın təkrar, yoxsa təsadüfi ardıcıllıqla oxudulacağını müəyyən edir. İcazə verilən dəyərlər: “none” (təkrar və qarışdırma söndürülüb), “song” (cari mahnını təkrarla), “all” (oxutma siyahısını təkrarla, qarışdırma), “shuffle” (oxutma siyahısını qarışdır, hamısının təkrarını nəzərdə tutur)."
 
 #: data/org.gnome.Music.gschema.xml:33
 msgid "Enable ReplayGain"
-msgstr ""
+msgstr "ReplayGain-i aktivləşdir"
 
 #. Translators: Don't translate allowed values, just the description in the brackets
 #: data/org.gnome.Music.gschema.xml:35
-msgid ""
-"Enables or disables ReplayGain for albums or track. Allowed values are: "
-"“disabled” (disables replaygain), “album” (replaygain per album), “track” "
-"(replaygain per track)."
-msgstr ""
+msgid "Enables or disables ReplayGain for albums or track. Allowed values are: “disabled” (disables replaygain), “album” (replaygain per album), “track” (replaygain per track)."
+msgstr "Albomlar və ya treklər üçün ReplayGain-i aktivləşdirir və ya deaktivləşdirir. İcazə verilən dəyərlər: “disabled” (replaygain deaktivdir), “album” (albom üzrə replaygain), “track” (trek üzrə replaygain)."
 
 #: data/org.gnome.Music.gschema.xml:39
 msgid "Inhibit system suspend"
-msgstr ""
+msgstr "Sistemin gözləmə rejiminə keçməsini əngəllə"
 
 #: data/org.gnome.Music.gschema.xml:40
 msgid "Enables or disables inhibiting system suspend while playing music"
-msgstr ""
+msgstr "Musiqi oxudularkən sistemin gözləmə rejiminə keçməsinin əngəllənməsini aktivləşdirir və ya deaktivləşdirir"
 
-#: data/ui/AlbumsSearchNavigationPage.blp:5 data/ui/SearchView.blp:93
-#: gnomemusic/views/albumsview.py:30
-msgid "Albums"
-msgstr "Albomlar"
-
-#: data/ui/AlbumWidget.blp:47 data/ui/AlbumWidget.blp:56
-msgid "Go to album page"
-msgstr "Albom səhifəsinə get"
-
-#: data/ui/AlbumWidget.blp:79 data/ui/AlbumWidget.blp:87
-msgid "Go to artist page"
-msgstr "İfaçı səhifəsinə get"
-
-#: data/ui/AlbumWidget.blp:123 data/ui/PlayerToolbar.blp:83
-#: data/ui/PlaylistControls.blp:99 gnomemusic/widgets/playertoolbar.py:127
-msgid "Play"
-msgstr "Oxut"
-
-#: data/ui/AlbumWidget.blp:165 data/ui/PlaylistControls.blp:5
-#: data/ui/SongWidgetMenu.blp:12
-msgid "_Play"
-msgstr "_Oxut"
-
-#: data/ui/AlbumWidget.blp:170
-msgid "Add to _Favorite Songs"
-msgstr "_Sevimli mahnılara əlavə et"
-
-#: data/ui/AlbumWidget.blp:175 data/ui/SongWidgetMenu.blp:17
-msgid "_Add to Playlist…"
-msgstr "Oxutma siyahısına _əlavə et…"
-
-#: data/ui/ArtistsSearchNavigationPage.blp:5 data/ui/SearchView.blp:41
-#: gnomemusic/views/artistsview.py:51
-msgid "Artists"
-msgstr "İfaçılar"
-
-#: data/ui/HeaderBar.blp:15
-msgid "Menu"
-msgstr "Menyu"
-
-#: data/ui/HeaderBar.blp:23 data/ui/SearchHeaderBar.blp:13
-msgid "Search"
-msgstr "Axtar"
-
-#: data/ui/HeaderBar.blp:31 data/ui/PreferencesDialog.blp:5
+#: data/ui/menu/PrimaryMenu.blp:6 data/ui/widgets/PreferencesDialog.blp:5
 msgid "Preferences"
 msgstr "Tərcihlər"
 
-#: data/ui/HeaderBar.blp:36
+#: data/ui/menu/PrimaryMenu.blp:11
 msgid "Keyboard Shortcuts"
 msgstr "Klaviatura qısayolları"
 
-#: data/ui/HeaderBar.blp:41
+#: data/ui/menu/PrimaryMenu.blp:16
 msgid "Help"
 msgstr "Yardım"
 
-#: data/ui/HeaderBar.blp:46
+#: data/ui/menu/PrimaryMenu.blp:21
 msgid "About Music"
 msgstr "“Musiqi” haqqında"
-
-#: data/ui/PlayerToolbar.blp:70
-msgid "Previous"
-msgstr "Öncəki"
-
-#: data/ui/PlayerToolbar.blp:101
-msgid "Next"
-msgstr "Sonrakı"
-
-#: data/ui/PlaylistControls.blp:10
-msgid "_Delete"
-msgstr "_Sil"
-
-#: data/ui/PlaylistControls.blp:15
-msgid "_Rename…"
-msgstr "_Yenidən adlandır…"
-
-#: data/ui/PlaylistControls.blp:30
-msgid "Playlist Name"
-msgstr "Oxutma siyahısı adı"
-
-#: data/ui/PlaylistControls.blp:63
-msgid "_Done"
-msgstr "_Hazırdır"
-
-#: data/ui/PlaylistDialog.blp:16
-msgid "Add to Playlist"
-msgstr "Oxutma siyahısına əlavə et"
-
-#: data/ui/PlaylistDialog.blp:27
-msgid "_Cancel"
-msgstr "_İmtina"
-
-#: data/ui/PlaylistDialog.blp:36
-msgid "_Add"
-msgstr "_Əlavə et"
-
-#: data/ui/PlaylistDialog.blp:90
-msgid "Enter a name for your first playlist"
-msgstr ""
-
-#: data/ui/PlaylistDialog.blp:112
-msgid "C_reate"
-msgstr ""
-
-#: data/ui/PlaylistDialog.blp:165
-msgid "New Playlist…"
-msgstr ""
-
-#: data/ui/PlaylistDialog.blp:175
-msgid "Add"
-msgstr "Əlavə et"
-
-#: data/ui/PreferencesDialog.blp:9
-msgid "Player Settings"
-msgstr ""
-
-#: data/ui/PreferencesDialog.blp:12
-msgid "Repeat Mode"
-msgstr ""
-
-#: data/ui/PreferencesDialog.blp:16
-msgid "None"
-msgstr ""
-
-#: data/ui/PreferencesDialog.blp:17
-msgid "Song"
-msgstr ""
-
-#: data/ui/PreferencesDialog.blp:18
-msgid "All"
-msgstr "Hamısı"
-
-#: data/ui/PreferencesDialog.blp:19 gnomemusic/utils.py:74
-msgid "Shuffle"
-msgstr ""
-
-#: data/ui/PreferencesDialog.blp:25
-msgid "ReplayGain"
-msgstr ""
-
-#: data/ui/PreferencesDialog.blp:26
-msgid "Balance loudness between songs if ReplayGain metadata is found"
-msgstr ""
-
-#: data/ui/PreferencesDialog.blp:30
-msgid "Disabled"
-msgstr ""
-
-#: data/ui/PreferencesDialog.blp:31
-msgid "Album"
-msgstr ""
-
-#: data/ui/PreferencesDialog.blp:32
-msgid "Track"
-msgstr ""
-
-#: data/ui/PreferencesDialog.blp:39
-msgid "Power Settings"
-msgstr ""
-
-#: data/ui/PreferencesDialog.blp:42
-msgid "Inhibit Suspend"
-msgstr ""
-
-#: data/ui/PreferencesDialog.blp:43
-msgid "Only while playing"
-msgstr ""
-
-#: data/ui/RepeatModeButton.blp:15
-msgid "Set Repeat Mode"
-msgstr ""
-
-#: data/ui/SearchView.blp:55 data/ui/SearchView.blp:107
-msgid "View All"
-msgstr ""
-
-#: data/ui/SearchView.blp:144
-msgid "Songs"
-msgstr ""
 
 #: data/ui/shortcuts-dialog.blp:6
 msgctxt "shortcut window"
@@ -314,244 +138,399 @@ msgstr "Çıx"
 #: data/ui/shortcuts-dialog.blp:35
 msgctxt "shortcut window"
 msgid "Playback"
-msgstr ""
+msgstr "Oxutma"
 
 #: data/ui/shortcuts-dialog.blp:38
 msgctxt "shortcut window"
 msgid "Play/Pause"
-msgstr ""
+msgstr "Başlat/Fasilə ver"
 
 #: data/ui/shortcuts-dialog.blp:43
 msgctxt "shortcut window"
 msgid "Next song"
-msgstr ""
+msgstr "Sonrakı mahnı"
 
 #: data/ui/shortcuts-dialog.blp:48
 msgctxt "shortcut window"
 msgid "Previous song"
-msgstr ""
+msgstr "Öncəki mahnı"
 
 #: data/ui/shortcuts-dialog.blp:53
 msgctxt "shortcut window"
 msgid "Toggle repeat"
-msgstr ""
+msgstr "Təkrarı aç/bağla"
 
 #: data/ui/shortcuts-dialog.blp:58
 msgctxt "shortcut window"
 msgid "Toggle shuffle"
-msgstr ""
+msgstr "Qarışdırmanı aç/bağla"
 
 #: data/ui/shortcuts-dialog.blp:63
 msgctxt "shortcut window"
 msgid "Increase volume"
-msgstr ""
+msgstr "Səsi artır"
 
 #: data/ui/shortcuts-dialog.blp:68
 msgctxt "shortcut window"
 msgid "Decrease volume"
-msgstr ""
+msgstr "Səsi azalt"
 
 #: data/ui/shortcuts-dialog.blp:73
 msgctxt "shortcut window"
 msgid "Toggle mute"
-msgstr ""
+msgstr "Səsi aç/bağla"
 
 #: data/ui/shortcuts-dialog.blp:79
 msgctxt "shortcut window"
 msgid "Navigation"
-msgstr ""
+msgstr "Naviqasiya"
 
 #: data/ui/shortcuts-dialog.blp:82
 msgctxt "shortcut window"
 msgid "Go to Albums"
-msgstr ""
+msgstr "Albomlara keç"
 
 #: data/ui/shortcuts-dialog.blp:87
 msgctxt "shortcut window"
 msgid "Go to Artists"
-msgstr ""
+msgstr "İfaçılara keç"
 
 #: data/ui/shortcuts-dialog.blp:92
 msgctxt "shortcut window"
 msgid "Go to Playlists"
-msgstr ""
+msgstr "Oxutma siyahılarına keç"
 
 #: data/ui/shortcuts-dialog.blp:97
 msgctxt "shortcut window"
 msgid "Go back"
-msgstr ""
+msgstr "Geri qayıt"
 
-#: data/ui/SongWidgetMenu.blp:22
+#: data/ui/views/SearchView.blp:41 data/ui/widgets/ArtistsSearchNavigationPage.blp:5 gnomemusic/views/artistsview.py:50
+msgid "Artists"
+msgstr "İfaçılar"
+
+#: data/ui/views/SearchView.blp:55 data/ui/views/SearchView.blp:107
+msgid "View All"
+msgstr "Hamısına bax"
+
+#: data/ui/views/SearchView.blp:93 data/ui/widgets/AlbumsSearchNavigationPage.blp:5 gnomemusic/views/albumsview.py:29
+msgid "Albums"
+msgstr "Albomlar"
+
+#: data/ui/views/SearchView.blp:144
+msgid "Songs"
+msgstr "Mahnılar"
+
+#: data/ui/widgets/AlbumWidget.blp:47 data/ui/widgets/AlbumWidget.blp:56
+msgid "Go to album page"
+msgstr "Albom səhifəsinə get"
+
+#: data/ui/widgets/AlbumWidget.blp:79 data/ui/widgets/AlbumWidget.blp:87
+msgid "Go to artist page"
+msgstr "İfaçı səhifəsinə get"
+
+#: data/ui/widgets/AlbumWidget.blp:123 data/ui/widgets/PlayerToolbar.blp:83 data/ui/widgets/PlaylistControls.blp:99 gnomemusic/widgets/playertoolbar.py:125
+msgid "Play"
+msgstr "Oxut"
+
+#: data/ui/widgets/AlbumWidget.blp:165 data/ui/widgets/PlaylistControls.blp:5 data/ui/widgets/SongWidgetMenu.blp:12
+msgid "_Play"
+msgstr "_Oxut"
+
+#: data/ui/widgets/AlbumWidget.blp:170
+msgid "Add to _Favorite Songs"
+msgstr "_Sevimli mahnılara əlavə et"
+
+#: data/ui/widgets/AlbumWidget.blp:175 data/ui/widgets/SongWidgetMenu.blp:17
+msgid "_Add to Playlist…"
+msgstr "Oxutma siyahısına _əlavə et…"
+
+#: data/ui/widgets/MainHeaderBar.blp:19 data/ui/widgets/SearchHeaderBar.blp:13
+msgid "Search"
+msgstr "Axtar"
+
+#: data/ui/widgets/MainHeaderBar.blp:28 data/ui/widgets/StatusNavigationPage.blp:18
+msgid "Menu"
+msgstr "Menyu"
+
+#: data/ui/widgets/PlayerToolbar.blp:70
+msgid "Previous"
+msgstr "Öncəki"
+
+#: data/ui/widgets/PlayerToolbar.blp:101
+msgid "Next"
+msgstr "Sonrakı"
+
+#: data/ui/widgets/PlaylistControls.blp:10
+msgid "_Delete"
+msgstr "_Sil"
+
+#: data/ui/widgets/PlaylistControls.blp:15
+msgid "_Rename…"
+msgstr "_Yenidən adlandır…"
+
+#: data/ui/widgets/PlaylistControls.blp:30
+msgid "Playlist Name"
+msgstr "Oxutma siyahısı adı"
+
+#: data/ui/widgets/PlaylistControls.blp:63
+msgid "_Done"
+msgstr "_Hazırdır"
+
+#: data/ui/widgets/PlaylistDialog.blp:16
+msgid "Add to Playlist"
+msgstr "Oxutma siyahısına əlavə et"
+
+#: data/ui/widgets/PlaylistDialog.blp:27
+msgid "_Cancel"
+msgstr "_İmtina"
+
+#: data/ui/widgets/PlaylistDialog.blp:36
+msgid "_Add"
+msgstr "_Əlavə et"
+
+#: data/ui/widgets/PlaylistDialog.blp:90
+msgid "Enter a name for your first playlist"
+msgstr "İlk oxutma siyahınız üçün ad daxil edin"
+
+#: data/ui/widgets/PlaylistDialog.blp:112
+msgid "C_reate"
+msgstr "_Yarat"
+
+#: data/ui/widgets/PlaylistDialog.blp:165
+msgid "New Playlist…"
+msgstr "Yeni oxutma siyahısı…"
+
+#: data/ui/widgets/PlaylistDialog.blp:175
+msgid "Add"
+msgstr "Əlavə et"
+
+#: data/ui/widgets/PreferencesDialog.blp:9
+msgid "Player Settings"
+msgstr "Oxuducu ayarları"
+
+#: data/ui/widgets/PreferencesDialog.blp:12
+msgid "Repeat Mode"
+msgstr "Təkrar rejimi"
+
+#: data/ui/widgets/PreferencesDialog.blp:16
+msgid "None"
+msgstr "Heç biri"
+
+#: data/ui/widgets/PreferencesDialog.blp:17
+msgid "Song"
+msgstr "Mahnı"
+
+#: data/ui/widgets/PreferencesDialog.blp:18
+msgid "All"
+msgstr "Hamısı"
+
+#: data/ui/widgets/PreferencesDialog.blp:19 gnomemusic/utils.py:71
+msgid "Shuffle"
+msgstr "Qarışdır"
+
+#: data/ui/widgets/PreferencesDialog.blp:25
+msgid "ReplayGain"
+msgstr "ReplayGain"
+
+#: data/ui/widgets/PreferencesDialog.blp:26
+msgid "Balance loudness between songs if ReplayGain metadata is found"
+msgstr "ReplayGain metaməlumatları tapıldıqda mahnılar arasında səs yüksəkliyini tarazlaşdır"
+
+#: data/ui/widgets/PreferencesDialog.blp:30
+msgid "Disabled"
+msgstr "Deaktivdir"
+
+#: data/ui/widgets/PreferencesDialog.blp:31
+msgid "Album"
+msgstr "Albom"
+
+#: data/ui/widgets/PreferencesDialog.blp:32
+msgid "Track"
+msgstr "Trek"
+
+#: data/ui/widgets/PreferencesDialog.blp:39
+msgid "Power Settings"
+msgstr "Enerji ayarları"
+
+#: data/ui/widgets/PreferencesDialog.blp:42
+msgid "Inhibit Suspend"
+msgstr "Gözləmə rejimini əngəllə"
+
+#: data/ui/widgets/PreferencesDialog.blp:43
+msgid "Only while playing"
+msgstr "Yalnız oxudularkən"
+
+#: data/ui/widgets/RepeatModeButton.blp:15
+msgid "Set Repeat Mode"
+msgstr "Təkrar rejimini təyin et"
+
+#: data/ui/widgets/SongWidgetMenu.blp:22
 msgid "_Remove from Playlist"
-msgstr ""
+msgstr "Oxutma siyahısından _sil"
 
-#: data/ui/StatusNavigationPage.blp:35
+#: data/ui/widgets/StatusNavigationPage.blp:46
 msgid "Welcome to Music"
-msgstr ""
+msgstr "Musiqi tətbiqinə xoş gəlmisiniz"
 
-#: data/ui/VolumeButton.blp:13
+#: data/ui/widgets/VolumeButton.blp:13
 msgid "Adjust Volume"
-msgstr ""
+msgstr "Səs səviyyəsini tənzimlə"
 
-#: data/ui/VolumeButton.blp:29
+#: data/ui/widgets/VolumeButton.blp:29
 msgid "Mute/Unmute"
-msgstr ""
+msgstr "Səsi bağla/aç"
 
 #. Translators should localize the following string which
 #. will be displayed at the bottom of the about box to give
 #. credit to the translator(s).
 #: gnomemusic/about.py:151
 msgid "translator-credits"
-msgstr ""
+msgstr "Ramal Rahimov <jhonaluman@gmail.com>"
 
-#: gnomemusic/about.py:155
+#: gnomemusic/about.py:152
 msgid "© The GNOME Music Developers"
 msgstr "© GNOME Musiqi tərtibatçıları"
 
 #. TRANSLATORS: this is a playlist name
-#: gnomemusic/grilowrappers/smartplaylist.py:96
+#: gnomemusic/grilowrappers/smartplaylist.py:115
 msgid "Most Played"
 msgstr "Ən çox oxudulan"
 
 #. TRANSLATORS: this is a playlist name
-#: gnomemusic/grilowrappers/smartplaylist.py:148
+#: gnomemusic/grilowrappers/smartplaylist.py:167
 msgid "Never Played"
 msgstr "Heç vaxt oxudulmayan"
 
 #. TRANSLATORS: this is a playlist name
-#: gnomemusic/grilowrappers/smartplaylist.py:199
+#: gnomemusic/grilowrappers/smartplaylist.py:218
 msgid "Recently Played"
 msgstr "Ən son oxudulan"
 
 #. TRANSLATORS: this is a playlist name
-#: gnomemusic/grilowrappers/smartplaylist.py:276
+#: gnomemusic/grilowrappers/smartplaylist.py:295
 msgid "Recently Added"
 msgstr "Ən son əlavə olunan"
 
 #. TRANSLATORS: this is a playlist name
-#: gnomemusic/grilowrappers/smartplaylist.py:337
+#: gnomemusic/grilowrappers/smartplaylist.py:356
 msgid "Starred Songs"
 msgstr "Ulduzlanmış mahnılar"
 
 #. TRANSLATORS: this is a playlist name indicating that the
 #. files are not tagged enough to be displayed in the albums
 #. or artists views.
-#: gnomemusic/grilowrappers/smartplaylist.py:389
+#: gnomemusic/grilowrappers/smartplaylist.py:408
 msgid "Insufficiently Tagged"
-msgstr ""
+msgstr "Kifayət qədər etiketlənməyib"
 
 #. TRANSLATORS: this is a playlist name
-#: gnomemusic/grilowrappers/smartplaylist.py:450
+#: gnomemusic/grilowrappers/smartplaylist.py:462
 msgid "All Songs"
 msgstr "Bütün mahnılar"
 
-#: gnomemusic/gstplayer.py:435
+#: gnomemusic/gstplayer.py:431
 msgid "Unable to play the file"
-msgstr ""
+msgstr "Faylı oxutmaq mümkün deyil"
 
-#: gnomemusic/gstplayer.py:441
+#: gnomemusic/gstplayer.py:437
 #, python-brace-format
 msgid "_Find in {}"
-msgstr ""
+msgstr "{} daxilində _tap"
 
 #. TRANSLATORS: separator for two codecs
-#: gnomemusic/gstplayer.py:451
+#: gnomemusic/gstplayer.py:447
 msgid " and "
-msgstr ""
+msgstr " və "
 
 #. TRANSLATORS: separator for a list of codecs
-#: gnomemusic/gstplayer.py:454
+#: gnomemusic/gstplayer.py:450
 msgid ", "
-msgstr ""
+msgstr ", "
 
-#: gnomemusic/gstplayer.py:456
+#: gnomemusic/gstplayer.py:452
 #, python-brace-format
 msgid "{} is required to play the file, but is not installed."
 msgid_plural "{} are required to play the file, but are not installed."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Faylı oxutmaq üçün {} tələb olunur, lakin quraşdırılmayıb."
+msgstr[1] "Faylı oxutmaq üçün {} tələb olunur, lakin quraşdırılmayıb."
 
-#: gnomemusic/inhibitsuspend.py:69
+#: gnomemusic/inhibitsuspend.py:68
 msgid "Playing music"
-msgstr ""
+msgstr "Musiqi oxudulur"
 
-#: gnomemusic/playlisttoast.py:55
+#: gnomemusic/playlisttoast.py:54
 #, python-brace-format
 msgid "Playlist {} removed"
-msgstr ""
+msgstr "{} oxutma siyahısı silindi"
 
-#: gnomemusic/playlisttoast.py:56 gnomemusic/songtoast.py:65
+#: gnomemusic/playlisttoast.py:55 gnomemusic/songtoast.py:63
 msgid "Undo"
-msgstr ""
+msgstr "Geri qaytar"
 
-#: gnomemusic/songtoast.py:64
+#: gnomemusic/songtoast.py:62
 #, python-brace-format
 msgid "{} removed from {}"
-msgstr ""
+msgstr "{} silindi: {}"
 
 #. Translators: "shuffle" causes tracks to play in random order.
-#: gnomemusic/utils.py:71
+#: gnomemusic/utils.py:68
 msgid "Shuffle/Repeat Off"
-msgstr ""
+msgstr "Qarışdırma/təkrar söndürülüb"
 
-#: gnomemusic/utils.py:72
+#: gnomemusic/utils.py:69
 msgid "Repeat Song"
-msgstr ""
+msgstr "Mahnını təkrarla"
 
-#: gnomemusic/utils.py:73
+#: gnomemusic/utils.py:70
 msgid "Repeat All"
-msgstr ""
+msgstr "Hamısını təkrarla"
 
-#: gnomemusic/utils.py:134
+#: gnomemusic/utils.py:131
 msgid "Unknown Artist"
-msgstr ""
+msgstr "Naməlum ifaçı"
 
 #: gnomemusic/views/playlistsview.py:45
 msgid "Playlists"
-msgstr ""
+msgstr "Oxutma siyahıları"
 
-#: gnomemusic/views/searchview.py:214
+#: gnomemusic/views/searchview.py:198
 msgid "No Search Started"
-msgstr ""
+msgstr "Axtarış başladılmayıb"
 
-#: gnomemusic/views/searchview.py:216
+#: gnomemusic/views/searchview.py:200
 msgid "Use the searchbar to start searching for albums, artists or songs"
-msgstr ""
+msgstr "Albom, ifaçı və ya mahnı axtarmağa başlamaq üçün axtarış çubuğundan istifadə edin"
 
-#: gnomemusic/views/searchview.py:220
+#: gnomemusic/views/searchview.py:204
 msgid "No Results Found"
-msgstr ""
+msgstr "Nəticə tapılmadı"
 
-#: gnomemusic/views/searchview.py:222
+#: gnomemusic/views/searchview.py:206
 msgid "Try a different search"
-msgstr ""
+msgstr "Başqa axtarış sınayın"
 
-#: gnomemusic/widgets/albumwidget.py:251
+#: gnomemusic/widgets/albumwidget.py:253
 #, python-brace-format
 msgid "{} minute"
 msgid_plural "{} minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} dəqiqə"
+msgstr[1] "{} dəqiqə"
 
-#: gnomemusic/widgets/playertoolbar.py:124
+#: gnomemusic/widgets/playertoolbar.py:122
 msgid "Pause"
-msgstr ""
+msgstr "Fasilə ver"
 
-#: gnomemusic/widgets/playlistcontrols.py:130
+#: gnomemusic/widgets/playlistcontrols.py:129
 #, python-brace-format
 msgid "{} Song"
 msgid_plural "{} Songs"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} mahnı"
+msgstr[1] "{} mahnı"
 
-#: gnomemusic/widgets/searchheaderbar.py:34
+#: gnomemusic/widgets/searchheaderbar.py:32
 msgid "Search songs, artists and albums"
-msgstr ""
-
-#. noqa: F841
-#: gnomemusic/widgets/songwidgetmenu.py:96
-msgid "_Open Location"
-msgstr ""
+msgstr "Mahnı, ifaçı və albom axtar"
 
 #. TRANSLATORS: A verb, to unmark a song as favorite
 #: gnomemusic/widgets/startoggle.py:37
@@ -563,42 +542,26 @@ msgstr "Ulduzu götür"
 msgid "Star"
 msgstr "Ulduzla"
 
-#: gnomemusic/widgets/statusnavigationpage.py:51
+#: gnomemusic/widgets/statusnavigationpage.py:46
 msgid "Your XDG Music directory is not set."
-msgstr ""
+msgstr "XDG Musiqi kataloqunuz təyin edilməyib."
 
-#: gnomemusic/widgets/statusnavigationpage.py:56
+#: gnomemusic/widgets/statusnavigationpage.py:51
 msgid "Music Folder"
 msgstr "Musiqi qovluğu"
 
 #. TRANSLATORS: This is a label to display a link to open
 #. a user's music folder. {} will be replaced with the
 #. translated text 'Music folder'
-#: gnomemusic/widgets/statusnavigationpage.py:60
+#: gnomemusic/widgets/statusnavigationpage.py:55
 #, python-brace-format
 msgid "The contents of your {} will appear here."
-msgstr ""
+msgstr "{} məzmunu burada görünəcək."
 
-#: gnomemusic/widgets/statusnavigationpage.py:114
-msgid "No Music Found"
-msgstr ""
-
-#: gnomemusic/widgets/statusnavigationpage.py:115
-msgid "Try a Different Search"
-msgstr ""
-
-#: gnomemusic/widgets/statusnavigationpage.py:119
+#: gnomemusic/widgets/statusnavigationpage.py:100
 msgid "GNOME Music could not connect to Tracker."
-msgstr ""
+msgstr "GNOME Musiqi Tracker-ə qoşula bilmədi."
 
-#: gnomemusic/widgets/statusnavigationpage.py:121
+#: gnomemusic/widgets/statusnavigationpage.py:102
 msgid "Your music files cannot be indexed without Tracker running."
-msgstr ""
-
-#: gnomemusic/widgets/statusnavigationpage.py:127
-msgid "Your system Tracker version seems outdated."
-msgstr ""
-
-#: gnomemusic/widgets/statusnavigationpage.py:129
-msgid "Music needs Tracker version 3.0.0 or higher."
-msgstr ""
+msgstr "Tracker işləmədən musiqi fayllarınız indekslənə bilməz."
