@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: gnome-music master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-music/issues\n"
 "POT-Creation-Date: 2026-12-15 16:48+0000\n"
-"PO-Revision-Date: 2026-12-26 04:15+0300\n"
+"PO-Revision-Date: 2026-12-26 04:35+0300\n"
 "Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
 "Language-Team: Azerbaijan Linux Community <https://azelinux.com>\n"
 "Language: az\n"
@@ -24,7 +24,7 @@ msgstr "Musiqi"
 
 #: data/org.gnome.Music.desktop.in.in:3
 msgid "Music Player"
-msgstr "Musiqi oxuducusu"
+msgstr "Musiqi pleyeri"
 
 #: data/org.gnome.Music.desktop.in.in:4 data/org.gnome.Music.metainfo.xml.in.in:10
 msgid "Play and organize your music collection"
@@ -33,11 +33,11 @@ msgstr "Musiqi kolleksiyanızı oxudun və nizamlayın"
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Music.desktop.in.in:12
 msgid "Music;Player;"
-msgstr "Musiqi;Oxuducu;"
+msgstr "Musiqi;Pleyer;Music;Player;"
 
 #: data/org.gnome.Music.metainfo.xml.in.in:7
 msgid "The GNOME Project"
-msgstr "GNOME Layihəsi"
+msgstr "GNOME layihəsi"
 
 #: data/org.gnome.Music.metainfo.xml.in.in:12
 msgid "An easy and pleasant way to play your music."
@@ -45,7 +45,7 @@ msgstr "Musiqinizi oxutmağın asan və xoş yolu."
 
 #: data/org.gnome.Music.metainfo.xml.in.in:15
 msgid "Find tracks in your local collection, use automatically generated playlists or curate a fresh one."
-msgstr "Yerli kolleksiyanızda treklər tapın, avtomatik yaradılmış oxutma siyahılarından istifadə edin və ya yenisini tərtib edin."
+msgstr "Yerli kolleksiyanızda treklər tapın, avtomatik yaradılmış pleylistlərdən istifadə edin və ya yenisini tərtib edin."
 
 #: data/org.gnome.Music.gschema.xml:17
 msgid "Window size"
@@ -70,7 +70,7 @@ msgstr "Oxutma təkrarı rejimi"
 #. Translators: Don't translate allowed values, just the description in the brackets
 #: data/org.gnome.Music.gschema.xml:29
 msgid "Value identifies whether to repeat or randomize playback through the collection. Allowed values are: “none” (repeat and shuffle are off), “song” (repeat current song), “all” (repeat playlist, no shuffle), “shuffle” (shuffle playlist, presumes repeat all)."
-msgstr "Bu dəyər kolleksiyanın təkrar, yoxsa təsadüfi ardıcıllıqla oxudulacağını müəyyən edir. İcazə verilən dəyərlər: “none” (təkrar və qarışdırma söndürülüb), “song” (cari mahnını təkrarla), “all” (oxutma siyahısını təkrarla, qarışdırma), “shuffle” (oxutma siyahısını qarışdır, hamısının təkrarını nəzərdə tutur)."
+msgstr "Bu dəyər kolleksiyanın təkrar, yoxsa təsadüfi ardıcıllıqla oxudulacağını müəyyən edir. İcazə verilən dəyərlər: “none” (təkrar və qarışdırma söndürülüb), “song” (cari mahnını təkrarla), “all” (pleylisti təkrarla, qarışdırma), “shuffle” (pleylisti qarışdır, hamısının təkrarını nəzərdə tutur)."
 
 #: data/org.gnome.Music.gschema.xml:33
 msgid "Enable ReplayGain"
@@ -91,7 +91,7 @@ msgstr "Musiqi oxudularkən sistemin gözləmə rejiminə keçməsinin əngəll�
 
 #: data/ui/menu/PrimaryMenu.blp:6 data/ui/widgets/PreferencesDialog.blp:5
 msgid "Preferences"
-msgstr "Tərcihlər"
+msgstr "Seçimlər"
 
 #: data/ui/menu/PrimaryMenu.blp:11
 msgid "Keyboard Shortcuts"
@@ -99,7 +99,7 @@ msgstr "Klaviatura qısayolları"
 
 #: data/ui/menu/PrimaryMenu.blp:16
 msgid "Help"
-msgstr "Yardım"
+msgstr "Kömək"
 
 #: data/ui/menu/PrimaryMenu.blp:21
 msgid "About Music"
@@ -113,7 +113,7 @@ msgstr "Ümumi"
 #: data/ui/shortcuts-dialog.blp:9
 msgctxt "shortcut window"
 msgid "Preferences"
-msgstr "Tərcihlər"
+msgstr "Seçimlər"
 
 #: data/ui/shortcuts-dialog.blp:14
 msgctxt "shortcut window"
@@ -123,7 +123,7 @@ msgstr "Axtar"
 #: data/ui/shortcuts-dialog.blp:19
 msgctxt "shortcut window"
 msgid "Help"
-msgstr "Yardım"
+msgstr "Kömək"
 
 #: data/ui/shortcuts-dialog.blp:24
 msgctxt "shortcut window"
@@ -148,12 +148,12 @@ msgstr "Başlat/Fasilə ver"
 #: data/ui/shortcuts-dialog.blp:43
 msgctxt "shortcut window"
 msgid "Next song"
-msgstr "Sonrakı mahnı"
+msgstr "Növbəti mahnı"
 
 #: data/ui/shortcuts-dialog.blp:48
 msgctxt "shortcut window"
 msgid "Previous song"
-msgstr "Öncəki mahnı"
+msgstr "Əvvəlki mahnı"
 
 #: data/ui/shortcuts-dialog.blp:53
 msgctxt "shortcut window"
@@ -198,7 +198,7 @@ msgstr "İfaçılara keç"
 #: data/ui/shortcuts-dialog.blp:92
 msgctxt "shortcut window"
 msgid "Go to Playlists"
-msgstr "Oxutma siyahılarına keç"
+msgstr "Pleylistlərə keç"
 
 #: data/ui/shortcuts-dialog.blp:97
 msgctxt "shortcut window"
@@ -223,11 +223,11 @@ msgstr "Mahnılar"
 
 #: data/ui/widgets/AlbumWidget.blp:47 data/ui/widgets/AlbumWidget.blp:56
 msgid "Go to album page"
-msgstr "Albom səhifəsinə get"
+msgstr "Albom səhifəsinə keç"
 
 #: data/ui/widgets/AlbumWidget.blp:79 data/ui/widgets/AlbumWidget.blp:87
 msgid "Go to artist page"
-msgstr "İfaçı səhifəsinə get"
+msgstr "İfaçı səhifəsinə keç"
 
 #: data/ui/widgets/AlbumWidget.blp:123 data/ui/widgets/PlayerToolbar.blp:83 data/ui/widgets/PlaylistControls.blp:99 gnomemusic/widgets/playertoolbar.py:125
 msgid "Play"
@@ -243,7 +243,7 @@ msgstr "_Sevimli mahnılara əlavə et"
 
 #: data/ui/widgets/AlbumWidget.blp:175 data/ui/widgets/SongWidgetMenu.blp:17
 msgid "_Add to Playlist…"
-msgstr "Oxutma siyahısına _əlavə et…"
+msgstr "Pleylistə _əlavə et…"
 
 #: data/ui/widgets/MainHeaderBar.blp:19 data/ui/widgets/SearchHeaderBar.blp:13
 msgid "Search"
@@ -255,11 +255,11 @@ msgstr "Menyu"
 
 #: data/ui/widgets/PlayerToolbar.blp:70
 msgid "Previous"
-msgstr "Öncəki"
+msgstr "Əvvəlki"
 
 #: data/ui/widgets/PlayerToolbar.blp:101
 msgid "Next"
-msgstr "Sonrakı"
+msgstr "Növbəti"
 
 #: data/ui/widgets/PlaylistControls.blp:10
 msgid "_Delete"
@@ -267,11 +267,11 @@ msgstr "_Sil"
 
 #: data/ui/widgets/PlaylistControls.blp:15
 msgid "_Rename…"
-msgstr "_Yenidən adlandır…"
+msgstr "_Adını dəyiş…"
 
 #: data/ui/widgets/PlaylistControls.blp:30
 msgid "Playlist Name"
-msgstr "Oxutma siyahısı adı"
+msgstr "Pleylistin adı"
 
 #: data/ui/widgets/PlaylistControls.blp:63
 msgid "_Done"
@@ -279,11 +279,11 @@ msgstr "_Hazırdır"
 
 #: data/ui/widgets/PlaylistDialog.blp:16
 msgid "Add to Playlist"
-msgstr "Oxutma siyahısına əlavə et"
+msgstr "Pleylistə əlavə et"
 
 #: data/ui/widgets/PlaylistDialog.blp:27
 msgid "_Cancel"
-msgstr "_İmtina"
+msgstr "İ_mtina et"
 
 #: data/ui/widgets/PlaylistDialog.blp:36
 msgid "_Add"
@@ -291,7 +291,7 @@ msgstr "_Əlavə et"
 
 #: data/ui/widgets/PlaylistDialog.blp:90
 msgid "Enter a name for your first playlist"
-msgstr "İlk oxutma siyahınız üçün ad daxil edin"
+msgstr "İlk pleylistiniz üçün ad daxil edin"
 
 #: data/ui/widgets/PlaylistDialog.blp:112
 msgid "C_reate"
@@ -299,7 +299,7 @@ msgstr "_Yarat"
 
 #: data/ui/widgets/PlaylistDialog.blp:165
 msgid "New Playlist…"
-msgstr "Yeni oxutma siyahısı…"
+msgstr "Yeni pleylist…"
 
 #: data/ui/widgets/PlaylistDialog.blp:175
 msgid "Add"
@@ -307,7 +307,7 @@ msgstr "Əlavə et"
 
 #: data/ui/widgets/PreferencesDialog.blp:9
 msgid "Player Settings"
-msgstr "Oxuducu ayarları"
+msgstr "Pleyer tənzimləmələri"
 
 #: data/ui/widgets/PreferencesDialog.blp:12
 msgid "Repeat Mode"
@@ -351,7 +351,7 @@ msgstr "Trek"
 
 #: data/ui/widgets/PreferencesDialog.blp:39
 msgid "Power Settings"
-msgstr "Enerji ayarları"
+msgstr "Enerji tənzimləmələri"
 
 #: data/ui/widgets/PreferencesDialog.blp:42
 msgid "Inhibit Suspend"
@@ -367,7 +367,7 @@ msgstr "Təkrar rejimini təyin et"
 
 #: data/ui/widgets/SongWidgetMenu.blp:22
 msgid "_Remove from Playlist"
-msgstr "Oxutma siyahısından _sil"
+msgstr "Pleylistdən _sil"
 
 #: data/ui/widgets/StatusNavigationPage.blp:46
 msgid "Welcome to Music"
@@ -415,7 +415,7 @@ msgstr "Ən son əlavə olunan"
 #. TRANSLATORS: this is a playlist name
 #: gnomemusic/grilowrappers/smartplaylist.py:356
 msgid "Starred Songs"
-msgstr "Ulduzlanmış mahnılar"
+msgstr "Ulduzlu mahnılar"
 
 #. TRANSLATORS: this is a playlist name indicating that the
 #. files are not tagged enough to be displayed in the albums
@@ -462,7 +462,7 @@ msgstr "Musiqi oxudulur"
 #: gnomemusic/playlisttoast.py:54
 #, python-brace-format
 msgid "Playlist {} removed"
-msgstr "{} oxutma siyahısı silindi"
+msgstr "{} pleylisti silindi"
 
 #: gnomemusic/playlisttoast.py:55 gnomemusic/songtoast.py:63
 msgid "Undo"
@@ -492,7 +492,7 @@ msgstr "Naməlum ifaçı"
 
 #: gnomemusic/views/playlistsview.py:45
 msgid "Playlists"
-msgstr "Oxutma siyahıları"
+msgstr "Pleylistlər"
 
 #: gnomemusic/views/searchview.py:198
 msgid "No Search Started"
@@ -535,12 +535,12 @@ msgstr "Mahnı, ifaçı və albom axtar"
 #. TRANSLATORS: A verb, to unmark a song as favorite
 #: gnomemusic/widgets/startoggle.py:37
 msgid "Unstar"
-msgstr "Ulduzu götür"
+msgstr "Ulduzu sil"
 
 #. TRANSLATORS: A verb, to mark a song as favorite
 #: gnomemusic/widgets/startoggle.py:41
 msgid "Star"
-msgstr "Ulduzla"
+msgstr "Ulduzla işarələ"
 
 #: gnomemusic/widgets/statusnavigationpage.py:46
 msgid "Your XDG Music directory is not set."
